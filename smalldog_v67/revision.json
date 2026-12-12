@@ -1,0 +1,66 @@
+{
+  "source_urdf_sha256": "e6794c3e78e7e9f419d3ff8f3ed866f27bf2afbcea8159c8f99180f86c14ff1c",
+  "training_urdf_sha256": "8469f0ae0c90c4cbfe485fa408caf25d0766539aa452b6d6587528f10898c7a9",
+  "previous_training_urdf_sha256": "17c1937e6122ad66c6e5ca35a08268d44c11c192e9cc7af1d66955f9995eb599",
+  "changes": {
+    "fr_thigh_joint": {
+      "old": {
+        "lower": "-3.140796326794897",
+        "upper": "1.9192036732051037",
+        "effort": "17",
+        "velocity": "42.93509959906051"
+      },
+      "new": {
+        "lower": "-3.1416",
+        "upper": "1.5708",
+        "effort": "17",
+        "velocity": "42.93509959906051"
+      }
+    },
+    "fl_thigh_joint": {
+      "old": {
+        "lower": "-1.9192036732051037",
+        "upper": "3.140796326794897",
+        "effort": "17",
+        "velocity": "42.93509959906051"
+      },
+      "new": {
+        "lower": "-1.5708",
+        "upper": "3.1416",
+        "effort": "17",
+        "velocity": "42.93509959906051"
+      }
+    },
+    "rr_thigh_joint": {
+      "old": {
+        "lower": "-3.140796326794897",
+        "upper": "1.9192036732051037",
+        "effort": "17",
+        "velocity": "42.93509959906051"
+      },
+      "new": {
+        "lower": "-1.5708",
+        "upper": "3.1416",
+        "effort": "17",
+        "velocity": "42.93509959906051"
+      }
+    },
+    "rl_thigh_joint": {
+      "old": {
+        "lower": "-1.9192036732051037",
+        "upper": "3.140796326794897",
+        "effort": "17",
+        "velocity": "42.93509959906051"
+      },
+      "new": {
+        "lower": "-3.1416",
+        "upper": "1.5708",
+        "effort": "17",
+        "velocity": "42.93509959906051"
+      }
+    }
+  },
+  "extra_change": "robot name changed for an independent USD cache identity; raw input preserved in source_input",
+  "geometry_axes_mass_inertia_and_motor_limits_unchanged": true,
+  "dynamics_validation_pending": true
+}

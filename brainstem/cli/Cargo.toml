@@ -1,0 +1,18 @@
+[package]
+name = "doso-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Unified policy hot-deploy and hardware/motor diagnostic CLI for DOSO Rust Brainstem"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive", "env"] }
+doso-core = { path = "../core" }
+doso-hal = { path = "../hal" }
+doso-policy = { path = "../policy" }
+doso-safety = { path = "../safety" }
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time"] }

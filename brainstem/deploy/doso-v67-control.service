@@ -1,0 +1,25 @@
+[Unit]
+Description=V67 supported stand supervisor and operator web console
+After=network-online.target brainstem-can-guard.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/doso-v67-control/lib
+ExecStart=/usr/bin/python3 -B -m v67_control.server --webroot /opt/doso-v67-control/www
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=5
+StateDirectory=doso-v67-control
+StateDirectoryMode=0700
+RuntimeDirectory=doso-v67-control
+RuntimeDirectoryMode=0755
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_CAN AF_INET AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

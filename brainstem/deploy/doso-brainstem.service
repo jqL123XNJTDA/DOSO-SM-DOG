@@ -1,0 +1,37 @@
+[Unit]
+Description=DOSO Unified Single-Process Rust Brainstem Runtime
+After=network-online.target brainstem-can.service doso-realtime-tune.service
+Wants=network-online.target brainstem-can.service doso-realtime-tune.service
+Conflicts=brainstem.service brainstem-dds-bridge.service
+OnFailure=doso-brainstem-watchdog.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=notify
+NotifyAccess=main
+WatchdogSec=3s
+User=sunrise
+Group=sunrise
+WorkingDirectory=/opt/doso/current
+EnvironmentFile=-/etc/doso/brainstem.env
+ExecStart=/opt/doso/current/bin/doso-brainstem
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=10s
+KillSignal=SIGTERM
+# Keep process affinity open across all cores so `doso-brainstem` pins ONLY `doso-rt-loop`
+# (SCHED_FIFO 80) to `DOSO_RT_CPUS` (default Core 4,5 alongside CAN IRQs) while isolating
+# Tokio, Zenoh, gRPC, and HTTP worker threads onto auxiliary cores (Core 0-3).
+Nice=-20
+LimitMEMLOCK=infinity
+LimitRTPRIO=95
+IOSchedulingClass=realtime
+IOSchedulingPriority=0
+NoNewPrivileges=true
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=doso-brainstem
+
+[Install]
+WantedBy=multi-user.target

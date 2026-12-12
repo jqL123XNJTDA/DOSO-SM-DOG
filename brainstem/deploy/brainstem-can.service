@@ -1,0 +1,14 @@
+[Unit]
+Description=DOSO Domain A - 4-Channel SocketCAN Bringup (1Mbps)
+After=systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+Before=doso-brainstem.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/doso/brainstem.env
+ExecStart=/usr/bin/python3 /opt/doso/libexec/can-up.py
+
+[Install]
+WantedBy=multi-user.target

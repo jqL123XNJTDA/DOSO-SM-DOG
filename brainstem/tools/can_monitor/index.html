@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c2c"><link rel="icon" href="data:,"><title>电机与 IMU 监视 · DOSO</title>
+<style>
+:root{--ink:#173030;--muted:#526969;--line:#d5e0dc;--green:#07724f;--orange:#a64b18;--paper:#f4f7f3}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+.wrap{max-width:1160px;margin:auto;padding:0 34px}header{background:#102c2c;color:#ecf6f1;border-bottom:4px solid #99e5bc}
+nav,.section,.title,.stats,.cardhead,.row,.foot,.legend{display:flex;align-items:center}nav{height:67px;gap:12px;border-bottom:1px solid #ffffff26}
+.mark{display:grid;place-items:center;width:29px;height:29px;background:#ace8c3;color:#13332c;border-radius:8px}
+.brand{font-size:16px;letter-spacing:2px;font-weight:760}.mono,.kicker,.num,.v,.id{font-family:Consolas,ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.navsub{color:#b6ccc7;font-size:12px;letter-spacing:.1em}.tag{margin-left:auto;color:#d3e9db;border:1px solid #56756a;padding:3px 12px;border-radius:20px;font-size:12px}
+.title{padding:28px 0 30px;gap:30px;justify-content:space-between}.kicker{font-size:11px;letter-spacing:.13em;color:#b4dcc9;font-weight:bold}
+h1{font-size:clamp(27px,3.7vw,45px);line-height:1.18;letter-spacing:-.045em;margin:8px 0}header p{color:#bdd0c9;margin:10px 0 0;font-size:14px}
+.stats{gap:24px}.stat{min-width:72px;border-left:1px solid #ffffff32;padding-left:19px}.stat small{color:#bfd1c9}.num{font-size:31px;line-height:1.3;font-weight:650;color:#c3f3d3}.num.warm{color:#ffd5ac}.num.gray{color:#dfebe7}
+.section{margin:24px 0 13px;justify-content:space-between;flex-wrap:wrap;gap:8px}h2,h3{margin:0}h2{font-size:20px}.live{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:9px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#839390}.ok .dot,.online .dot{background:#129767}.offline .dot,.bad .dot{background:#cc6b32}.waiting .dot{background:#c1a44a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{border:1px solid var(--line);background:white;border-radius:14px;overflow:hidden}
+.cardhead{padding:16px 19px 13px;justify-content:space-between;background:#fcfdfb}.titles{display:flex;gap:11px;align-items:center}
+.busicon{width:33px;height:33px;border-radius:8px;display:grid;place-items:center;color:#386455;background:#e9f2eb}
+h3{font-size:18px;line-height:1.2}.sub{margin-top:2px;font-size:12px;color:var(--muted)}.count{font-size:12px;color:#4e625e;background:#edf3ef;border-radius:16px;padding:3px 10px}
+.labels,.row{display:grid;grid-template-columns:1fr 1.2fr .85fr 1fr;gap:6px;padding:0 19px}.labels{font-size:11px;background:#f5f8f4;color:var(--muted);padding-top:5px;padding-bottom:5px}.row{min-height:38px;border-top:1px solid #edf1ed}
+.end{text-align:right}.id{font-weight:650;font-size:14px}.s{font-size:13px;display:flex;gap:7px;align-items:center}.online{color:var(--green)}.offline{color:var(--orange)}.unknown,.waiting,.age{color:var(--muted)}.age,.v{font-size:13px}
+.foot{background:#fbfcfa;border-top:1px solid #edf1ed;padding:7px 19px;font-size:12px;color:var(--muted);gap:7px}.foot.bad{color:var(--orange)}
+.note{border-left:3px solid #79a996;padding:2px 0 2px 12px;margin:19px 0 10px;font-size:13px;color:var(--muted)}footer{margin:25px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:770px){.wrap{padding:0 17px}.title{align-items:flex-start;flex-direction:column;gap:18px;padding:22px 0}.stats{gap:20px}.stat{padding-left:12px}.grid{grid-template-columns:1fr}.section{margin-top:19px}.navsub{display:none}.num{font-size:25px}nav{height:52px}}
+@media(max-width:370px){.labels,.row{padding-left:12px;padding-right:12px}.live{font-size:12px}.stats{gap:10px}}
+.imuData{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:16px;padding:14px 19px;border-top:1px solid var(--line)}
+.imuData small{color:var(--muted)}.axes{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:5px;font-size:14px}.axes b{font-weight:600}.axes em{font:11px system-ui;color:var(--muted);margin-right:3px}
+.calTitle{padding:16px 19px 12px}.calTitle h3{font-size:16px}.calTitle p,.guide p{font-size:13px;color:var(--muted);margin:5px 0}.tableScroll{width:100%;overflow-x:auto}
+.calTable,.guideTable{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}.calTable th,.calTable td,.guideTable th,.guideTable td{text-align:left;padding:7px 10px;border-bottom:1px solid #edf1ed}.calTable thead,.guideTable thead{background:#f5f8f4;color:var(--muted);font-size:12px}.calTable .n{text-align:right;font-variant-numeric:tabular-nums}.calTable tr.legStart>*{border-top:2px solid var(--line)}.calTable .calLeg{padding-left:19px}.calTable button{background:#f3f8f5;color:#235746;border:1px solid #b9cfc4;border-radius:5px;padding:4px 9px;cursor:pointer}.calTable button:disabled{opacity:.45;cursor:default}
+.guide{padding:16px 19px}.guide h3{font-size:16px}.guide ol{margin:10px 0 12px;padding-left:1.5em;font-size:14px}.guide li{margin:4px 0}.guideTable{white-space:normal}.guideTable td:first-child,.guideTable th:first-child{white-space:nowrap}.guide .safety{color:#815226}
+.refFigure{margin:12px 0;background:#f6f9f6;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;gap:12px;padding:8px 14px;flex-wrap:wrap}.refFigure svg{max-width:100%;width:360px;height:auto}.refFigure figcaption{font-size:13px;color:var(--muted);max-width:290px}.guideTable{min-width:455px}
+.modelBox{margin:0 0 14px;border:1px solid #a6cbb8;border-radius:10px;overflow:hidden;background:#f1f8f4}.modelBox summary{cursor:pointer;padding:13px 16px;color:#184f3c;font-weight:650}.modelBox iframe{display:block;width:100%;height:min(770px,78vh);border:0;background:#fff}.modelJump{font-size:13px;color:#184f3c;margin-right:10px}.modelBox summary:focus-visible,.modelJump:focus-visible{outline:2px solid #197675;outline-offset:-2px}
+.foldBox{padding:18px 19px;border-top:3px solid #318168}.foldBox p{font-size:14px;margin:8px 0}.foldTop,.foldActions{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.foldTop h3{margin-right:auto}.foldActions select,.foldActions button{min-height:38px;border:1px solid #a4c1b2;border-radius:7px;background:#f7fbf8;color:#204e3e;padding:6px 10px;font:inherit}.foldActions .capture{background:#194f3b;color:white}.foldActions button:disabled{opacity:.48}.foldHint{color:var(--muted)}.foldTable{margin:12px 0;min-width:470px}.foldTable td,.foldTable th{text-align:left}.foldTable code{white-space:nowrap}.foldBox output{font-weight:650}.foldBox details{font-size:13px;margin:10px 0;color:var(--muted)}
+</style></head><body>
+<header><div class="wrap"><nav><span class="mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17V7l5 3 4-6 4 6 5-3v10l-5-3-4 6-4-6z"/></svg></span><span class="brand">DOSO</span><span class="navsub">/　四足机器人</span><span class="tag">只读监视</span></nav>
+<div class="title"><div><div class="kicker">RK3588　/　硬件通讯测试</div><h1>电机与 IMU 监视</h1><p>四腿共 12 个电机 · 两条前腿共用 CAN6 · 电机每秒刷新</p></div>
+<div class="stats"><div class="stat"><small>在线</small><div class="num" id="on">—</div></div><div class="stat"><small>未应答</small><div class="num warm" id="off">—</div></div><div class="stat"><small>待确认</small><div class="num gray" id="pending">12</div></div></div></div></div></header>
+<main class="wrap"><p><a class="modelJump" href="https://192.168.1.131:8443/control/" target="_blank" rel="noopener noreferrer">打开站立控制台 ↗</a> <a class="modelJump" href="/pose/" target="_blank" rel="noopener">查看整机实时姿态 ↗</a> <a class="modelJump" href="#hip-thigh-calibration">前往髋与大腿逐腿采集 ↓</a> <a class="modelJump" href="#fold-calibration">前往小腿收拢采集 ↓</a></p><div class="section"><h2>外置 IMU</h2><span class="sub">姿态约每秒刷新 5 次</span></div>
+<article class="card"><div class="cardhead"><div><h3>陀螺仪与姿态</h3><div class="sub mono" id="imuMeta">HI91 · 板内共享遥测</div></div><span class="s unknown" id="imuState" role="status">待检测</span></div>
+<div class="imuData"><div><small>角速度 (°/s)</small><div class="axes mono" id="gyro"></div></div><div><small>加速度 (g)</small><div class="axes mono" id="acc"></div></div><div><small>姿态角 (°)</small><div class="axes mono" id="rpy"></div></div></div>
+<div class="foot" id="imuFoot">姿态以传感器坐标系为准。</div></article>
+<div class="section"><h2>电机总线</h2><div role="status" class="live" id="live"><i class="dot"></i>正在连接主机</div></div><div class="grid" id="grid"></div>
+<p class="note"><strong>板上接线</strong>　CAN6 右前 FR（ID 1–3）、左前 FL（ID 4–6）<br>CAN2 右后 RR（ID 1–3）　·　CAN3 左后 RL（ID 1–3）　·　故障 CAN1 不参与监测</p>
+<section id="hip-thigh-calibration" aria-labelledby="pairHead"><div class="section"><h2 id="pairHead">髋与大腿逐腿采集</h2><span class="sub">每腿摆一次 · 只读</span></div>
+<div class="card foldBox"><div class="foldTop"><h3>一次记录同一条腿的两个参考角</h3><span class="count" id="pairProgress">0 / 4 条腿 · 0 / 8 个关节</span></div>
+<p><strong>先托平机身、让四脚悬空，确认电机已失能、运动程序已停止。</strong> 从机器狗前方或后方看，让大腿和膝关节的屈伸轴都平行于机身左右轴。再从侧面看，让大腿转轴中心到膝轴中心的连线水平指向机尾，两个轴心同高。</p>
+<p>小腿可留在方便的位置，无需夹紧或摆到 60°。选中已摆好的腿，保持静止，等两个读数稳定后点“确认摆好，记录这一条腿”。其余腿可稍后逐条摆放。</p>
+<div class="foldActions"><label>要记录的腿 <select id="pairLeg"><option value="FR">右前 FR · CAN6 / ID 1、2</option><option value="FL">左前 FL · CAN6 / ID 4、5</option><option value="RR">右后 RR · CAN2 / ID 1、2</option><option value="RL">左后 RL · CAN3 / ID 1、2</option></select></label><button class="capture" id="pairCapture" type="button" disabled>确认摆好，记录这一条腿</button><button id="pairRedo" type="button" disabled>重新采这条腿（保留旧记录）</button><button id="pairExport" type="button" disabled>导出已采髋与大腿 JSON</button></div>
+<p class="foldHint" id="pairHint">等待两个关节的新读数</p>
+<div class="tableScroll"><table class="guideTable foldTable"><thead><tr><th>腿位</th><th>关节</th><th>板口 / 电机 ID</th><th>实时原始角 (rad / °)</th><th>已记录原始角 (rad / °)</th></tr></thead><tbody id="pairRows"></tbody></table></div>
+<p id="pairMsg" role="status">尚未记录。网页不会自动采集，请先摆好实物。</p>
+<details><summary>数据如何保存</summary><p>一次确认对应一次摆放。页面检查最近四对不同的实测角度帧，覆盖至少 0.6 秒，每轴极差不超过 0.015 rad。每对读数来自同一份遥测快照，两帧估计采样时间相差不超过 120 ms，点击时最新两帧均在 450 ms 内。该检查只能判断读数稳定，实物姿态需你确认。</p><p>采完一条即可导出，切腿会保留本页记录。重采会追加一个版本。刷新或离开前请导出 JSON。一次静态参考无法核对正方向或回位重复性。此处不写电机零位，与小腿采集分别保存。</p></details>
+</div></section>
+<section id="fold-calibration" aria-labelledby="foldHead"><div class="section"><h2 id="foldHead">小腿收拢参考采集</h2><span class="sub">只读 · 不写电机零位</span></div>
+<div class="card foldBox"><div class="foldTop"><h3>逐腿记录轻靠后的原始角</h3><span class="count">模型膝角待测</span></div>
+<p><a class="modelJump" href="#hip-thigh-calibration">要采髋和大腿？打开逐腿采集区 ↑</a></p>
+<p>用稳固支架托平机身、让脚悬空，确认电机已失能、运动程序已停止。选一条腿，将大腿保持在相同位置，小腿用手轻合到同一处刚性定位块。避开夹点、电线和软包，不要用力挤压或借电机顶住限位。</p>
+<p>稳定后点一次“已轻靠，记录本次”，每条腿只做一次也可以导出。若想另外检查回位重复性，可稍微展开、从同一方向轻合回定位位置，独立摆放三次再比较原始读数的最大差值。未测实际几何角之前，收拢参考不能作为模型零位。</p>
+<div class="foldActions"><label>小腿 <select id="foldLeg"><option value="FR">右前 FR · CAN6 / ID 3</option><option value="FL">左前 FL · CAN6 / ID 6</option><option value="RR">右后 RR · CAN2 / ID 3</option><option value="RL">左后 RL · CAN3 / ID 3</option></select></label><button id="foldCapture" class="capture" type="button" disabled>已轻靠，记录本次</button><button id="foldGroup" type="button" disabled>另起一组</button><button id="foldExport" type="button" disabled>导出记录 JSON</button></div>
+<p class="foldHint">当前原始角 <output id="foldRaw">—</output>　<span id="foldHint">等待有效角度帧</span></p>
+<div class="tableScroll"><table class="guideTable foldTable"><thead><tr><th>小腿</th><th>接线</th><th>当前组次数</th><th>本组最新原始角 (rad)</th><th>本组极差 (°)</th></tr></thead><tbody id="foldRows"></tbody></table></div>
+<p id="foldMsg" role="status">尚未记录。确认实物已轻靠后再点击。</p>
+<details><summary>采样与导出说明</summary><p>页面连续看到至少 4 个不同的新角度回包，覆盖至少 0.6 秒、窗口内电机输出轴波动不超过 0.015 rad，才能点击。下次记录前，页面需看到输出轴从上次读数移开至少 0.06 rad，并向原位置返回至少 0.03 rad。始终在无阻力的小范围内活动。这些数值用于区分静止采样和独立回位，不是标定合格标准。</p><p>数据中断、页面切到后台或计圈跳变会结束当前组，已点选的记录仍可导出。不同组不混算极差；刷新或关闭标签页前请导出。全程无需摆到 60°。</p></details>
+</div></section>
+<div class="section" id="joint-calibration"><h2>只读关节标定表</h2><span class="sub" id="calState">等待读数</span></div>
+<details class="modelBox" id="modelBox"><summary>可选 · 展开整机 3D 已知角参考（60°）</summary><iframe id="modelPreview" title="V67 整机已知角参考模型"></iframe></details>
+<p><a class="modelJump" href="/calibration-model/" target="_blank" rel="noopener">单独打开 3D 参考页 ↗</a><span class="sub">要同时核对临时读数，请在本页展开模型。</span></p>
+<article class="card" aria-label="电机原始角度"><div class="calTitle"><h3>12 个关节的电机输出轴角度</h3>
+<p>RS02 的 mechPos（0x7019）保留原始符号和完整圈数。下列数值尚未换算成模型关节角。状态时间表示最近一帧距今多久。</p></div>
+<div class="tableScroll"><table class="calTable"><thead><tr><th class="calLeg">腿位</th><th>待核对关节</th><th>板口 / ID</th><th class="n">原始角 (rad)</th><th class="n">原始角 (°)</th><th class="n">较参考 Δ (°)</th><th>读数状态</th><th>临时参考</th></tr></thead><tbody id="calRows"></tbody></table></div>
+<div class="foot">“记参考”仅在本标签页暂存该行读数，可重复覆盖。掉电、丢帧超过 1 秒或计圈跳变后须重新记参考。按钮不会向电机发指令。</div>
+<section class="guide" aria-label="已知角核对方法"><h3>可选的已知角复核</h3><p>原 3D 模型的主参考姿态 · 大腿水平，膝盖自然收拢。下文的 60° 仅用于已知几何角核对，上方收拢采集不使用这个角度。</p>
+<p class="safety">用稳固支架托平机身，四脚悬空，确认电机未使能、运动程序已停止。手远离夹点，遇到阻力立即停。不要将连杆压紧、顶住机械限位或靠外壳相碰定位。</p>
+<ol><li><strong>摆髋和大腿。</strong>从前后方看，让大腿与膝关节的屈伸轴平行于机身左右轴，用角尺或夹具复核，对应髋侧摆 0°。仅看髋电机自身转轴是否水平，无法判定髋侧摆角。从侧面让大腿转轴中心与膝轴中心同高，膝位于大腿转轴正后方，对应大腿 0°。</li>
+<li><strong>选可重复的弯膝参考。</strong>从膝轴中心向前画水平线，再从膝轴中心连到脚垫球心，向下量两线的夹角 α。用量角器或定位块把 α 摆在约 60°，保持无挤压。模型里膝关节 0° 不可达；收拢的角度需要实测，机械挡块位置也不能直接当成模型限位。</li>
+<li><strong>记读数再核方向。</strong>在该行点“记参考”，另行记下实测 α 与原始角。轻扶另外两个关节，在上述姿态附近按下表每次小幅轻推一轴，观察对应行的 Δ。按表移动时若 Δ 为负，记录该轴原始读数随模型正向运动而减小；若另一行变化，先核对 ID。退回参考姿态检查读数是否重复。</li></ol>
+<figure class="refFigure"><svg viewBox="0 0 360 198" role="img" aria-labelledby="calSvgTitle calSvgDesc">
+<title id="calSvgTitle">主参考的侧视示意，机器狗朝右</title><desc id="calSvgDesc">大腿转轴到膝轴水平向后。膝轴指向脚垫球心的连线向前下，与向前的水平线构成示例角 60 度。</desc>
+<g fill="#405b54" font-family="system-ui,sans-serif" font-size="12">
+<path d="M245 26h60m-7-4 7 4-7 4" fill="none" stroke="#49665c" stroke-width="1.5"/><text x="238" y="17">机头向前</text>
+<path d="M60 62h260 M82 62v120" fill="none" stroke="#799287" stroke-dasharray="4 4"/>
+<path d="M222 62H82L145 171" fill="none" stroke="#30695b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M118 62A36 36 0 0 1 100 93" fill="none" stroke="#ab702f" stroke-width="2"/>
+<g stroke="#30695b" stroke-width="2.5" fill="#fff"><circle cx="222" cy="62" r="5"/><circle cx="82" cy="62" r="5"/><circle cx="145" cy="171" r="8"/></g>
+<text x="199" y="46">大腿转轴中心</text><text x="42" y="45">膝轴中心</text><text x="162" y="176">脚垫球心</text><text x="123" y="89" fill="#905d26">α = 60°</text>
+<text x="48" y="181">竖直</text><text x="251" y="80">向前水平</text></g></svg><figcaption>水平参考的侧视图。α 以膝轴为顶点，从向前的水平线向下量到脚垫球心。脚垫与地面的接触点不能用作球心。</figcaption></figure>
+<p><strong>小腿模型角换算。</strong>仅在上述髋、大腿均为 0° 的摆位，按 V67 脚垫球心几何，右腿小腿角约为 α − 21.11°，左腿约为 21.11° − α。实测 α = 60° 时，右侧为 +38.89°，左侧为 −38.89°。这组数是模型参考角；页面上的原始角仍为电机负载端的实际回读。</p>
+<div class="tableScroll"><table class="guideTable"><thead><tr><th>腿位</th><th>主参考模型角 (°)<br>髋 / 大腿 / 小腿</th><th>髋角增加时<br>足端侧移</th><th>大腿角增加时<br>膝部初始移动</th><th>小腿角增加时<br>足端移动</th></tr></thead>
+<tbody><tr><th>右前 FR</th><td>0 / 0 / +38.89</td><td>向右（向外）</td><td>主要向上</td><td>向后下</td></tr>
+<tr><th>左前 FL</th><td>0 / 0 / −38.89</td><td>向右（向内）</td><td>主要向下</td><td>向前上</td></tr>
+<tr><th>右后 RR</th><td>0 / 0 / +38.89</td><td>向左（向内）</td><td>主要向上</td><td>向后下</td></tr>
+<tr><th>左后 RL</th><td>0 / 0 / −38.89</td><td>向左（向外）</td><td>主要向下</td><td>向前上</td></tr></tbody></table></div>
+<p>以上方向以机器狗自身为准，适用于大腿水平、α 约 60° 的主参考附近。小腿在模型中还有 2∶1 外部传动，需独立核实原始角变化量与关节实际转角的比例。</p>
+<details><summary>另一个姿态 · 站起策略的参考角复核</summary><p>主参考核对完成后，可用第二组姿态独立复核。髋取 0°，将大腿轴心到膝轴中心的连线摆向后下约 35°，膝轴到脚垫球心的连线摆向前下约 58°，两角均相对机身水平线。髋 / 大腿 / 小腿的模型角，右前和右后约为 0° / −35.0° / +71.6°，左前和左后约为 0° / +35.0° / −71.6°。此时大腿已倾斜，不再使用主参考的 α 换算式。</p></details>
+</section></article>
+<footer><span>收到电压应答即判为在线。连续 3 秒无应答显示为未应答，总线异常时显示为未知。</span><span class="mono">SOCKETCAN　/　0x701C</span></footer>
+</main><script>
+const ports=[['FL','spi1.1','CAN 6',[4,5,6]],['FR','spi1.1','CAN 6',[1,2,3]],['RR','spi4.0','CAN 2',[1,2,3]],['RL','spi4.1','CAN 3',[1,2,3]]];
+const legTitle=b=>({'FL':'左前 FL','FR':'右前 FR','RR':'右后 RR','RL':'左后 RL'}[b.leg]+' · '+b.port);
+const names={online:'在线',offline:'未应答',unknown:'未知',waiting:'检测中'};
+const details={READY:'总线正常',WAIT:'等待读取',MISSING:'未找到接口',STOPPED:'接口未启用',BITRATE:'波特率不匹配',RECOVERING:'等待总线恢复','LINK-ERROR':'接口状态读取失败','IO-ERROR':'CAN 读写异常','ERROR-PASSIVE':'总线错误被动','ERROR-WARNING':'总线错误告警','BUS-OFF':'总线已关闭'};
+const busIcon='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="5" width="12" height="14" rx="2"/><path d="M3 8h3m-3 4h3m-3 4h3m12-8h3m-3 4h3m-3 4h3m-12-6h6m-6 4h4"/></svg>';
+const $=id=>document.getElementById(id), esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const empty=()=>ports.map(([leg,spi,port,ids])=>({leg,spi,port,state:'WAIT',motors:ids.map(id=>({id,status:'unknown'}))}));
+function currentLayout(buses){
+ if(!Array.isArray(buses)||buses.length!==ports.length)return false;
+ return ports.every(([leg,spi,port,ids])=>{
+  const b=buses.find(row=>row?.leg===leg);
+  return b?.spi===spi && b.port===port && Array.isArray(b.motors) && b.motors.length===ids.length &&
+   ids.every(id=>b.motors.some(m=>m?.id===id && Object.hasOwn(names,m.status)));
+ });
+}
+function showImu(v){
+ const state=v?.state||'unknown', online=state==='online';
+ const hints={online:'在线',unknown:'未知',waiting:'等待共享遥测',no_data:'未收到新帧',expired:'姿态已过期',missing:'外置设备未连接',wrong_device:'遥测设备不匹配',invalid:'姿态数据无效',source_error:'无法读取板内遥测',unreachable:'检测主机未响应'};
+ const el=$('imuState');el.className='s '+(online?'online':state==='waiting'||state==='unknown'?'unknown':'offline');el.innerHTML='<i class="dot"></i>'+esc(hints[state]||'未知');
+ $('imuMeta').textContent=['HI91',v?.upstream==='v67_control'?'站立控制服务共享遥测':'板内共享遥测',v?.port].filter(Boolean).join(' · ');
+ const s=online?v.sample:null;
+ for(const [id,labels,values,n] of [['gyro',['X','Y','Z'],s?.gyro_dps,2],['acc',['X','Y','Z'],s?.accel_g,3],['rpy',['横滚','俯仰','偏航'],s?.rpy_deg,2]]){
+  $(id).innerHTML=labels.map((l,i)=>'<b><em>'+l+'</em>'+(Number.isFinite(values?.[i])?values[i].toFixed(n):'—')+'</b>').join('');
+ }
+ $('imuFoot').textContent=(online?('传感器采样率 '+(Number.isFinite(v.hz)?v.hz.toFixed(1)+' Hz':'待测')+' · 板端快照帧龄 '+Math.round(v.age_ms)+' ms　|　'):'')+'姿态以传感器坐标系为准。';
+}
+function draw(buses,msg,mode){
+ let on=0,off=0,pending=0;
+ $('grid').innerHTML=buses.map(b=>{
+  const online=b.motors.filter(m=>m.status==='online').length;on+=online;off+=b.motors.filter(m=>m.status==='offline').length;pending+=b.motors.filter(m=>m.status==='unknown'||m.status==='waiting').length;
+  const rows=b.motors.map(m=>'<div class="row"><span class="id">ID '+m.id+'</span><span class="s '+m.status+'"><i class="dot"></i>'+names[m.status]+'</span><span class="end v">'+(m.voltage==null?'—':m.voltage.toFixed(1)+' V')+'</span><span class="end age">'+(m.age_s==null?'—':(m.age_s<1?'刚刚':Math.floor(m.age_s)+' 秒前'))+'</span></div>').join('');
+  return '<article class="card"><div class="cardhead"><div class="titles"><span class="busicon">'+busIcon+'</span><div><h3>'+esc(legTitle(b))+'</h3><div class="sub mono">'+esc(b.spi?b.spi+' · '+(b.iface||'接口待确认'):'未分配接口')+'</div></div></div><span class="count">'+online+' / 3 在线</span></div><div class="labels"><span>电机</span><span>状态</span><span class="end">母线电压</span><span class="end">最近应答</span></div>'+rows+'<div class="foot '+(b.state==='READY'?'ok':['WAIT','DISCONNECTED'].includes(b.state)?'':'bad')+'"><i class="dot"></i>'+esc(details[b.state]||b.state)+'</div></article>';
+ }).join('');
+ $('on').textContent=on;$('off').textContent=off;$('pending').textContent=pending;
+ $('live').className='live '+mode;$('live').innerHTML='<i class="dot"></i>'+esc(msg);
+}
+function lost(){draw(empty(),'主机连接中断 · 正在重连','bad')}
+let timer;
+async function poll(){
+ const ctl=new AbortController(),abort=setTimeout(()=>ctl.abort(),1800);
+ try{const r=await fetch('/api/status',{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw Error();
+ const s=await r.json();if(!currentLayout(s.buses)){draw(empty(),'主机与网页接线配置不一致','bad');return}draw(s.buses,s.fresh?'已连接 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false}):'已连接 · 等待采集',s.fresh?'ok':'');}
+ catch(e){lost()}finally{clearTimeout(abort);timer=setTimeout(poll,1000)}
+}
+let imuGeneration=0, imuNext, imuExpiry, imuRequest, lastFrame=null, validUntil=0;
+function acceptImu(v,started){
+ clearTimeout(imuExpiry);
+ if(v?.state!=='online'){showImu(v);return}
+ if(v.source!=='board_telemetry'||!Number.isFinite(v.frame_ts)||!Number.isFinite(v.age_ms)||v.age_ms<0||
+    ![v.sample?.rpy_deg,v.sample?.gyro_dps,...(v.upstream==='v67_control'&&v.sample?.accel_g==null?[]:[v.sample?.accel_g])].every(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite))){
+  showImu({state:'invalid'});return
+ }
+ if(lastFrame!==null&&v.frame_ts<lastFrame){
+  // A clock reset starts a new sequence. Wait for its next distinct sample.
+  lastFrame=v.frame_ts;validUntil=0;showImu({state:'invalid'});return
+ }
+ // Use elapsed local time only. The board and the viewing computer can have different clocks.
+ const deadline=started+1000-v.age_ms;
+ validUntil=v.frame_ts===lastFrame?Math.min(validUntil,deadline):deadline;
+ lastFrame=v.frame_ts;const remaining=validUntil-performance.now();
+ if(remaining<=0){showImu({state:'expired'});return}
+ showImu(v);
+ imuExpiry=setTimeout(()=>showImu({state:'expired'}),remaining);
+}
+async function pollImu(gen){
+ if(gen!==imuGeneration||document.hidden)return;
+ const ctl=imuRequest=new AbortController(),started=performance.now(),abort=setTimeout(()=>ctl.abort(),1100);
+ try{
+  const r=await fetch('/api/imu',{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw Error();
+  const v=await r.json();if(gen===imuGeneration)acceptImu(v,started);
+ }catch(e){if(gen===imuGeneration){clearTimeout(imuExpiry);showImu({state:'unreachable'})}}
+ finally{clearTimeout(abort);if(gen===imuGeneration){imuRequest=null;imuNext=setTimeout(()=>pollImu(gen),Math.max(30,200+started-performance.now()))}}
+}
+function restartImu(state,active){
+ const gen=++imuGeneration;imuRequest?.abort();clearTimeout(imuNext);clearTimeout(imuExpiry);
+ lastFrame=null;validUntil=0;showImu({state});if(active&&!document.hidden)pollImu(gen);
+}
+// Read-only calibration view. All reference marks live only in this tab.
+const calNames={hip:'髋侧摆',thigh:'大腿',calf:'小腿'},calLegs={FR:'右前',FL:'左前',RR:'右后',RL:'左后'};
+const calLayout=Object.keys(calLegs).flatMap(leg=>{
+ const [,spi,port,ids]=ports.find(p=>p[0]===leg);
+ return Object.keys(calNames).map((joint,i)=>({leg,spi,port,joint,id:ids[i],key:leg+'-'+joint}));
+});
+const calData=new Map(),calRef=new Map();
+const calStateNames={waiting:'等待读数',stale:'已过期',unavailable:'无有效应答',lost:'连接中断',invalid:'配置或数据不匹配'};
+let calGeneration=0,calRequest,calNext;
+function initCal(){
+ $('calRows').innerHTML=calLayout.map((j,i)=>'<tr class="'+(i%3===0?'legStart':'')+'"><td class="calLeg">'+calLegs[j.leg]+' '+j.leg+'</td><th scope="row">'+calNames[j.joint]+'</th><td>'+j.port+' / '+j.id+'</td>'+
+ ['rad','deg','delta','age'].map(t=>'<td class="'+(t==='age'?'age':'n mono')+'" id="cal-'+j.key+'-'+t+'">—</td>').join('')+
+ '<td><button type="button" id="cal-'+j.key+'-ref" aria-label="暂存'+calLegs[j.leg]+calNames[j.joint]+'的参考读数" disabled>记参考</button></td></tr>').join('');
+ for(const j of calLayout)$('cal-'+j.key+'-ref').onclick=()=>{
+  const v=calData.get(j.key);if(v?.state==='online'&&performance.now()<v.until){calRef.set(j.key,v.rad);paintCal()}
+ };
+}
+function clearCal(state){
+ if(pairUi)for(const st of Object.values(pairState))st.win=[];
+ calData.clear();calRef.clear();for(const {key} of calLayout)calData.set(key,{state});paintCal();
+}
+function acceptCal(s,started){
+ if(!Array.isArray(s?.joints)||s.joints.length!==calLayout.length||s.ttl_ms!==1000){clearCal('invalid');return}
+ const ordered=calLayout.map(j=>s.joints.find(r=>r?.leg===j.leg&&r.joint===j.joint&&r.spi===j.spi&&r.port===j.port&&r.id===j.id));
+ if(ordered.some(r=>!r)){clearCal('invalid');return}
+ for(let i=0;i<ordered.length;i++){
+  const r=ordered[i],key=calLayout[i].key,old=calData.get(key);
+  if(r.state!=='online'||!Number.isFinite(r.raw_rad)||!Number.isFinite(r.raw_rad*180/Math.PI)||
+     !Number.isFinite(r.age_ms)||r.age_ms<0||!Number.isSafeInteger(r.frame_seq)||r.frame_seq<0){
+   calData.set(key,{state:Object.hasOwn(calStateNames,r.state)?r.state:'invalid'});calRef.delete(key);continue
+  }
+  let until=started+1000-r.age_ms;
+  if(old?.state==='online'){
+   if(until<=performance.now()||old.until<=performance.now()||r.frame_seq<old.seq||Math.abs(old.rad-r.raw_rad)>=Math.PI)calRef.delete(key);
+   if(old.seq===r.frame_seq)until=Math.min(old.until,until);
+  }
+  calData.set(key,{state:'online',seq:r.frame_seq,rad:r.raw_rad,until});
+ }
+ if(pairUi)for(const j of pairLayouts)feedPair(j,performance.now());
+ paintCal();
+}
+function paintCal(){
+ let fresh=0;
+ for(const {key} of calLayout){
+  const v=calData.get(key)||{state:'waiting'},left=v.until-performance.now(),ok=v.state==='online'&&left>0;
+  const td=t=>$('cal-'+key+'-'+t);if(!ok)calRef.delete(key);else fresh++;
+  td('rad').textContent=ok?v.rad.toFixed(4):'—';td('deg').textContent=ok?(v.rad*180/Math.PI).toFixed(2):'—';
+  td('delta').textContent=ok&&calRef.has(key)?((v.rad-calRef.get(key))*180/Math.PI).toFixed(2):'—';
+  td('age').textContent=ok?Math.max(0,Math.round(1000-left))+' ms':(calStateNames[v.state]||'已过期');td('ref').disabled=!ok;
+ }
+ $('calState').textContent=fresh+' / 12 个关节有新角度';
+ if(foldActiveUi)updateFold();
+ if(pairUi)paintPairs();
+}
+// Manual folded-calf records share the validated read-only calibration stream.
+const foldCfg={frames:4,spanMs:600,rangeRad:.015,pullRad:.06,returnRad:.03,clickAgeMs:450};
+const foldLegs=calLayout.filter(j=>j.joint==='calf');
+const foldState=Object.fromEntries(foldLegs.map(j=>[j.leg,{groups:[],group:null,win:[],last:null,peak:0}]));
+let foldActiveUi=false,foldVersion=0,foldDownloaded=0,foldPainted='';
+const foldDeg=x=>x*180/Math.PI;
+function foldClose(st,reason){
+ if(st.group){st.group.ended_reason=reason;st.group=null;foldVersion++}
+ st.win=[];st.last=null;st.peak=0;
+}
+function foldFeed(st,v,now){
+ if(v?.state!=='online'||!Number.isFinite(v.rad)||!Number.isSafeInteger(v.seq)||!Number.isFinite(v.until)||now>=v.until){
+  foldClose(st,'data_gap');return
+ }
+ const obs=v.until-1000;
+ if(st.last&&(v.seq<st.last.seq||obs-st.last.obs>=1000||Math.abs(v.rad-st.last.rad)>=Math.PI)){
+  foldClose(st,'data_discontinuity');
+ }
+ if(st.last&&v.seq===st.last.seq)return;
+ const p={rad:v.rad,seq:v.seq,obs};
+ st.win.push(p);st.win=st.win.filter(i=>i.obs>=obs-1250).slice(-foldCfg.frames);
+ st.last=p;
+ if(st.group){
+  const prev=st.group.records.at(-1).raw_rad;
+  st.peak=Math.max(st.peak,Math.abs(v.rad-prev));
+ }
+}
+function foldCheck(st,now){
+ const p=st.last,win=st.win;
+ if(!p||now-p.obs>foldCfg.clickAgeMs)return '等待新角度帧';
+ if(st.group){
+  if(st.peak+1e-8<foldCfg.pullRad)return '请先轻轻展开，再回到同一定位处';
+  const back=st.peak-Math.abs(p.rad-st.group.records.at(-1).raw_rad);
+  if(back+1e-8<foldCfg.returnRad)return '已观察到展开，请回到定位处并稳定';
+ }
+ if(win.length<foldCfg.frames||p.obs-win[0].obs<foldCfg.spanMs)return '请保持轻靠，等待连续新帧';
+ const a=win.map(x=>x.rad);
+ if(Math.max(...a)-Math.min(...a)>foldCfg.rangeRad)return '读数仍在变化，请保持轻靠';
+ return '';
+}
+function foldCapture(leg,now,date){
+ const st=foldState[leg];if(!st||foldCheck(st,now))return false;
+ const a=st.win.map(x=>x.rad),raw=a.reduce((s,v)=>s+v,0)/a.length;
+ if(!st.group){st.group={group:st.groups.length+1,ended_reason:null,records:[]};st.groups.push(st.group)}
+ st.group.records.push({capture:st.group.records.length+1,operator_confirmed:true,recorded_at:date,
+  raw_rad:raw,raw_deg:foldDeg(raw),sample_min_rad:Math.min(...a),sample_max_rad:Math.max(...a),
+  frame_seq:st.win.map(p=>p.seq),sample_raw_rad:a,window_ms:Math.round(st.last.obs-st.win[0].obs),
+  newest_frame_age_ms:Math.round(now-st.last.obs)});
+ st.peak=0;st.win=[];foldVersion++;return true;
+}
+function foldSpread(records){
+ if(records.length<2)return null;const a=records.map(r=>r.raw_rad);return Math.max(...a)-Math.min(...a);
+}
+function foldReport(){
+ return {format:'doso.folded-calf-reference.v1',exported_at:new Date().toISOString(),motor_parameter:'RS02 mechPos (0x7019)',
+  capture_method:'operator-confirmed independent returns to the same unforced locator',model_knee_angle_rad:null,model_offset_rad:null,installation_sign:null,
+  hardware_zero_written:false,units:{raw_rad:'rad',raw_deg:'deg',repeat_range_rad:'rad'},capture_window:foldCfg,
+  legs:foldLegs.map(j=>({leg:j.leg,spi:j.spi,port:j.port,id:j.id,joint:'calf',groups:foldState[j.leg].groups.map(g=>({
+   ...g,repeat_range_rad:foldSpread(g.records),min_repetitions_reached:g.records.length>=3}))}))};
+}
+function updateFold(){
+ const now=performance.now(),leg=$('foldLeg').value;
+ for(const j of foldLegs)foldFeed(foldState[j.leg],calData.get(j.key),now);
+ const st=foldState[leg];if(!st)return;
+ const why=foldCheck(st,now),p=st.last;
+ $('foldCapture').disabled=!!why;$('foldGroup').disabled=!st.group;
+ $('foldExport').disabled=!foldLegs.some(j=>foldState[j.leg].groups.length);
+ $('foldRaw').textContent=p&&now-p.obs<1000?p.rad.toFixed(4)+' rad · '+foldDeg(p.rad).toFixed(2)+'°':'—';
+ $('foldHint').textContent=why||'读数稳定，确认已轻靠后可记录';
+ const table=foldLegs.map(j=>{
+  const t=foldState[j.leg],g=t.group,n=g?.records.length||0,d=g?foldSpread(g.records):null;
+  const status=g?'第 '+g.group+' 组 · '+n+' 次'+(n>=3?'（可复核）':''):t.groups.length?'上组已结束，待新组':'待记录';
+  return '<tr><th>'+calLegs[j.leg]+' '+j.leg+'</th><td>'+j.port+' / '+j.id+'</td><td>'+status+'</td><td><code>'+(n?g.records.at(-1).raw_rad.toFixed(4):'—')+'</code></td><td>'+(d===null?'—':foldDeg(d).toFixed(2))+'</td></tr>';
+ }).join('');
+ if(foldPainted!==table){$('foldRows').innerHTML=table;foldPainted=table}
+}
+function initFold(){
+ foldActiveUi=true;
+ $('foldLeg').onchange=updateFold;
+ $('foldCapture').onclick=()=>{
+  const leg=$('foldLeg').value;updateFold();
+  if(foldCapture(leg,performance.now(),new Date().toISOString())){
+   const g=foldState[leg].group;$('foldMsg').textContent=calLegs[leg]+' '+leg+' · 已记录第 '+g.group+' 组第 '+g.records.length+' 次。';
+  }updateFold()
+ };
+ $('foldGroup').onclick=()=>{
+  const leg=$('foldLeg').value;foldClose(foldState[leg],'operator_new_group');
+  $('foldMsg').textContent=calLegs[leg]+'已结束当前组，先前记录仍可导出。';updateFold()
+ };
+ $('foldExport').onclick=()=>{
+  const report=foldReport();if(!report.legs.some(l=>l.groups.length))return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'})),a=document.createElement('a');
+  a.href=url;a.download='v67-folded-calf-'+report.exported_at.replace(/[:.]/g,'-')+'.json';a.click();foldDownloaded=foldVersion;setTimeout(()=>URL.revokeObjectURL(url),2000);
+ };
+ updateFold();
+}
+// Both members of a pair must come from the same validated /api/calibration response.
+// A timer may expire a button, but only an accepted snapshot may add to the observation window.
+const pairLayouts=Object.keys(calLegs).map(leg=>({leg,...Object.fromEntries(
+ calLayout.filter(j=>j.leg===leg&&j.joint!=='calf').map(j=>[j.joint,j]))}));
+const pairState=Object.fromEntries(pairLayouts.map(j=>[j.leg,{win:[],samples:[],redo:false}]));
+const pairAxes=['hip','thigh'],pairCfg={frames:4,spanMs:600,windowMs:1350,rangeRad:.015,skewMs:120,ageMs:450};
+let pairUi=false,pairVersion=0,pairDownloaded=0,pairPainted='';
+function pairFresh(v,now){
+ return v?.state==='online'&&Number.isFinite(v.until)&&now<v.until&&Number.isFinite(v.rad);
+}
+function feedPair(j,now){
+ const st=pairState[j.leg],fr={};
+ for(const k of pairAxes){
+  const v=calData.get(j[k].key);
+  if(!pairFresh(v,now)||now-(v.until-1000)>pairCfg.ageMs){st.win=[];return}
+  fr[k]={rad:v.rad,seq:v.seq,obs:v.until-1000};
+ }
+ if(Math.abs(fr.hip.obs-fr.thigh.obs)>pairCfg.skewMs){st.win=[];return}
+ const last=st.win.at(-1);
+ if(last){
+  if(pairAxes.some(k=>fr[k].seq<last[k].seq||fr[k].obs-last[k].obs>=1000||
+   Math.abs(fr[k].rad-last[k].rad)>=Math.PI||(fr[k].seq===last[k].seq&&fr[k].rad!==last[k].rad)))st.win=[];
+  else if(pairAxes.some(k=>fr[k].seq===last[k].seq))return;
+  else if(pairAxes.some(k=>fr[k].obs<=last[k].obs))st.win=[];
+ }
+ st.win.push(fr);
+ st.win=st.win.filter(f=>pairAxes.every(k=>fr[k].obs-f[k].obs<=pairCfg.windowMs)).slice(-pairCfg.frames);
+}
+function pairReady(j,now){
+ const w=pairState[j.leg].win,first=w[0],last=w.at(-1);
+ if(document.hidden||w.length<pairCfg.frames)return false;
+ return pairAxes.every(k=>{
+  const curr=calData.get(j[k].key),vals=w.map(f=>f[k].rad);
+  return pairFresh(curr,now)&&curr.seq===last[k].seq&&curr.rad===last[k].rad&&
+   now-Math.min(last[k].obs,curr.until-1000)<=pairCfg.ageMs&&last[k].obs-first[k].obs>=pairCfg.spanMs&&
+   Math.max(...vals)-Math.min(...vals)<=pairCfg.rangeRad;
+ });
+}
+function pairAxisRecord(j,p,now){
+ return {port:j.port,spi:j.spi,motor_id:j.id,joint:j.joint,raw_rad:p.rad,raw_deg:foldDeg(p.rad),
+  frame_seq:p.seq,estimated_age_ms_at_capture:Math.round(now-p.obs)};
+}
+function pairReport(){
+ return {schema:'v67-hip-thigh-reference/v1',exported_at:new Date().toISOString(),source:'/api/calibration',
+  register:'mechPos (0x7019)',raw_unit:'rad',raw_multi_turn:true,hardware_zero_written:false,
+  reference_pose:'Level chassis; thigh and knee flexion axes parallel to the chassis lateral axis; thigh pivot to knee pivot horizontal towards the tail.',
+  intended_model_reference_rad:{hip:0,thigh:0},direction_verified:false,installation_sign:null,model_offset_rad:null,
+  repeatability_verified:false,stable_window:{...pairCfg},legs:Object.fromEntries(pairLayouts.map(j=>[j.leg,{
+   port:j.hip.port,spi:j.hip.spi,hip_id:j.hip.id,thigh_id:j.thigh.id,samples:pairState[j.leg].samples
+  }]))};
+}
+function paintPairs(){
+ const now=performance.now(),leg=$('pairLeg').value,j=pairLayouts.find(x=>x.leg===leg);
+ if(!j)return;
+ const st=pairState[leg],done=Object.values(pairState).filter(s=>s.samples.length).length;
+ const ready=pairReady(j,now),locked=st.samples.length>0&&!st.redo;
+ $('pairCapture').disabled=locked||!ready;$('pairRedo').disabled=!locked;$('pairExport').disabled=!done;
+ $('pairProgress').textContent=done+' / 4 条腿 · '+(2*done)+' / 8 个关节';
+ $('pairHint').textContent=calLegs[leg]+' '+leg+' · '+(locked?'已记录，可切换下一条腿':ready?'两个关节读数稳定，摆好后可确认':'等待两个关节同时有新鲜、相近且稳定的读数');
+ const fmt=(rad)=>rad.toFixed(4)+' / '+foldDeg(rad).toFixed(2)+'°';
+ const rows=pairLayouts.flatMap(l=>pairAxes.map(k=>{
+  const a=l[k],v=calData.get(a.key),saved=pairState[l.leg].samples.at(-1);
+  return '<tr><th scope="row">'+calLegs[l.leg]+' '+l.leg+'</th><td>'+calNames[k]+'</td><td>'+a.port+' / '+a.id+
+   '</td><td><code>'+(pairFresh(v,now)?fmt(v.rad):'—')+'</code></td><td><code>'+(saved?fmt(saved[k].raw_rad):'待记录')+'</code></td></tr>';
+ })).join('');
+ if(pairPainted!==rows){$('pairRows').innerHTML=rows;pairPainted=rows}
+}
+function initPairs(){
+ pairUi=true;
+ $('pairLeg').onchange=()=>{for(const st of Object.values(pairState))st.redo=false;paintPairs()};
+ $('pairRedo').onclick=()=>{
+  const st=pairState[$('pairLeg').value];if(!st?.samples.length||st.redo)return;
+  st.redo=true;st.win=[];$('pairMsg').textContent='已准备重采。确认摆好后再点击记录，之前的记录会保留。';paintPairs()
+ };
+ $('pairCapture').onclick=()=>{
+  const leg=$('pairLeg').value,j=pairLayouts.find(l=>l.leg===leg),st=pairState[leg],now=performance.now();
+  if(!j||!pairReady(j,now)||(st.samples.length&&!st.redo)){paintPairs();return}
+  const frames=st.win.map(f=>({hip:pairAxisRecord(j.hip,f.hip,now),thigh:pairAxisRecord(j.thigh,f.thigh,now),
+   estimated_skew_ms:Math.round(Math.abs(f.hip.obs-f.thigh.obs))}));
+  const sample={leg,revision:st.samples.length+1,operator_confirmed:true,captured_at:new Date().toISOString(),
+   hip:frames.at(-1).hip,thigh:frames.at(-1).thigh,frames};
+  st.samples.push(sample);st.redo=false;pairVersion++;
+  $('pairMsg').textContent=calLegs[leg]+' '+leg+' 的髋和大腿已记录（第 '+sample.revision+' 版）。可以切换下一条腿或导出。';paintPairs()
+ };
+ $('pairExport').onclick=()=>{
+  if(!pairVersion)return;
+  const data=pairReport(),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='v67-hip-thigh-'+data.exported_at.replace(/[:.]/g,'-')+'.json';
+  a.click();pairDownloaded=pairVersion;setTimeout(()=>URL.revokeObjectURL(url),2000);
+ };
+ paintPairs();
+}
+async function pollCal(gen){
+ if(gen!==calGeneration||document.hidden)return;
+ const ctl=calRequest=new AbortController(),started=performance.now(),abort=setTimeout(()=>ctl.abort(),1000);
+ try{
+  const r=await fetch('/api/calibration',{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw Error();
+  const s=await r.json();if(gen===calGeneration)acceptCal(s,started);
+ }catch(e){if(gen===calGeneration)clearCal('lost')}
+ finally{clearTimeout(abort);if(gen===calGeneration){calRequest=null;calNext=setTimeout(()=>pollCal(gen),Math.max(40,250+started-performance.now()))}}
+}
+function restartCal(state,active){
+ const gen=++calGeneration;calRequest?.abort();clearTimeout(calNext);clearCal(state);
+ if(active&&!document.hidden)pollCal(gen);
+}
+initCal();setInterval(()=>{if(!document.hidden)paintCal()},100);
+initFold();
+initPairs();
+window.addEventListener('beforeunload',e=>{if(foldVersion!==foldDownloaded||pairVersion!==pairDownloaded){e.preventDefault();e.returnValue=''}});
+const modelBox=document.getElementById('modelBox'), modelPreview=document.getElementById('modelPreview');
+modelBox.addEventListener('toggle',()=>{if(modelBox.open&&!modelPreview.hasAttribute('src'))modelPreview.src='/calibration-model/'});
+window.addEventListener('offline',()=>restartCal('lost',false));
+window.addEventListener('online',()=>restartCal('waiting',true));
+document.addEventListener('visibilitychange',()=>restartCal('waiting',!document.hidden));
+restartCal('waiting',true);
+// End calibration view.
+window.addEventListener('offline',()=>{lost();restartImu('unreachable',false)});
+window.addEventListener('online',()=>restartImu('waiting',true));
+document.addEventListener('visibilitychange',()=>{restartImu('waiting',!document.hidden);if(!document.hidden)draw(empty(),'重新核实电机状态','')});
+draw(empty(),'正在连接主机','');poll();restartImu('waiting',true);
+</script></body></html>

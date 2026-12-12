@@ -1,0 +1,19 @@
+[Unit]
+Description=DOSO read-only RobStride CAN dashboard
+After=network-online.target brainstem-can-rk3588.service
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+DevicePolicy=closed
+WorkingDirectory=/opt/doso-can-monitor
+ExecStart=/usr/bin/python3 -B /opt/doso-can-monitor/server.py --bind 192.168.1.131 --port 8092
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_CAN AF_INET AF_NETLINK AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,28 @@
+{
+  "schema": "doso.lope12.calibration/v1",
+  "scope": "shadow_only",
+  "position_source": "mechPos_0x7019_multiturn_rad",
+  "direction_verified": false,
+  "type2_position_verified": false,
+  "fold_model": "rigid_cad_no_padding",
+  "provenance": {
+    "observations_sha256": "1080914b701a34e316528b582a501b6f069b7884ab9adf15c7eeccfc3b0593fb",
+    "rigid_fold_sha256": "b7928547ce550aa6ebfecc3568baafc6ccaeff0daccd3375569c5e62a24dca8b",
+    "sweep_assumptions_sha256": "ef4261982cc1ab453c4f454aec39f34dee10c848c3cdeb40d3bf7311306b4aea",
+    "urdf_sha256": "8469f0ae0c90c4cbfe485fa408caf25d0766539aa452b6d6587528f10898c7a9"
+  },
+  "axes": [
+    {"index": 0, "leg": "FR", "joint": "hip", "physical_can": 6, "spi": "spi1.1", "motor_id": 1, "raw_ref_rad": 0.07645177841186523, "model_ref_rad": 0.0, "ratio": 1, "sign": 1},
+    {"index": 1, "leg": "FR", "joint": "thigh", "physical_can": 6, "spi": "spi1.1", "motor_id": 2, "raw_ref_rad": 5.4032745361328125, "model_ref_rad": 0.0, "ratio": 1, "sign": 1},
+    {"index": 2, "leg": "FR", "joint": "calf", "physical_can": 6, "spi": "spi1.1", "motor_id": 3, "raw_ref_rad": 5.798857688903809, "model_ref_rad": -0.0023616824780580406, "ratio": 2, "sign": -1},
+    {"index": 3, "leg": "FL", "joint": "hip", "physical_can": 6, "spi": "spi1.1", "motor_id": 4, "raw_ref_rad": 1.9783406257629395, "model_ref_rad": 0.0, "ratio": 1, "sign": 1},
+    {"index": 4, "leg": "FL", "joint": "thigh", "physical_can": 6, "spi": "spi1.1", "motor_id": 5, "raw_ref_rad": -0.32807397842407227, "model_ref_rad": 0.0, "ratio": 1, "sign": 1},
+    {"index": 5, "leg": "FL", "joint": "calf", "physical_can": 6, "spi": "spi1.1", "motor_id": 6, "raw_ref_rad": 1.9300199151039124, "model_ref_rad": 0.002365943535802167, "ratio": 2, "sign": -1},
+    {"index": 6, "leg": "RR", "joint": "hip", "physical_can": 2, "spi": "spi4.0", "motor_id": 1, "raw_ref_rad": 2.599998712539673, "model_ref_rad": 0.0, "ratio": 1, "sign": 1},
+    {"index": 7, "leg": "RR", "joint": "thigh", "physical_can": 2, "spi": "spi4.0", "motor_id": 2, "raw_ref_rad": 5.503675937652588, "model_ref_rad": 0.0, "ratio": 1, "sign": 1},
+    {"index": 8, "leg": "RR", "joint": "calf", "physical_can": 2, "spi": "spi4.0", "motor_id": 3, "raw_ref_rad": 2.2315956354141235, "model_ref_rad": -0.0023616824780580406, "ratio": 2, "sign": -1},
+    {"index": 9, "leg": "RL", "joint": "hip", "physical_can": 3, "spi": "spi4.1", "motor_id": 1, "raw_ref_rad": -0.3085775375366211, "model_ref_rad": 0.0, "ratio": 1, "sign": 1},
+    {"index": 10, "leg": "RL", "joint": "thigh", "physical_can": 3, "spi": "spi4.1", "motor_id": 2, "raw_ref_rad": 0.19600313901901245, "model_ref_rad": 0.0, "ratio": 1, "sign": 1},
+    {"index": 11, "leg": "RL", "joint": "calf", "physical_can": 3, "spi": "spi4.1", "motor_id": 3, "raw_ref_rad": 5.914485216140747, "model_ref_rad": 0.002365943535802167, "ratio": 2, "sign": -1}
+  ]
+}

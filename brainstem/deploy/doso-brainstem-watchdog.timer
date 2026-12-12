@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodic Health Check for DOSO Brainstem Auto-Rollback Watchdog
+
+[Timer]
+OnBootSec=60s
+OnUnitActiveSec=30s
+Unit=doso-brainstem-watchdog-poll.service
+
+[Install]
+WantedBy=timers.target

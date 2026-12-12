@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123832"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>站立控制 · DOSO V67</title>
+<style>
+:root{--paper:#f2f5f1;--ink:#162f2a;--muted:#51665e;--line:#d5e0d7;--forest:#123832;--green:#096647;--orange:#985011;--red:#a52d2b;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.52 system-ui,"Microsoft YaHei",sans-serif}button,a{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #2e84aa;outline-offset:3px}a{color:var(--green)}
+header{background:var(--forest);color:#edf7ef;border-bottom:3px solid #9edcb2}.wrap{max-width:1250px;margin:auto;padding:0 clamp(14px,3.8vw,48px)}
+nav,.hero,.card-top,.badge,.phase-line,.bottom,.kv{display:flex;align-items:center}nav{height:52px;gap:13px;border-bottom:1px solid #ffffff26}.brand{font:800 16px var(--mono);letter-spacing:.15em}.navsub{color:#adc6ba;font-size:13px}nav a{margin-left:auto;color:#d9eadc;font-size:13px;text-decoration:none}
+.hero{justify-content:space-between;gap:16px;padding:20px 0 22px}.hero small,.section-id{font:700 11px var(--mono);letter-spacing:.12em}.hero small{color:#a4d9b8}h1,h2,h3,p{margin:0}h1{margin:4px 0 3px;font-size:clamp(24px,3.2vw,36px);line-height:1.2}header p{color:#b6cec1}
+.net{font:600 12px var(--mono);padding:6px 13px;border:1px solid #68877a;border-radius:22px;white-space:nowrap}.net[data-ok=true]{color:#c2f3c9}.net[data-ok=false]{color:#ffdac4}
+main{padding-bottom:28px}.columns{display:grid;grid-template-columns:minmax(310px,.85fr) minmax(420px,1.45fr);align-items:start;gap:18px;margin-top:20px}.stack{display:grid;gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}.pad{padding:17px 19px}.card-top{justify-content:space-between;gap:10px}.section-id{color:var(--green)}h2{font-size:19px;line-height:1.3;margin-top:4px}h3{font-size:15px}
+.phase-line{margin:16px 0 6px;gap:10px}.phase-line i{width:12px;height:12px;border-radius:50%;background:#81928a}.phase-line[data-tone=good] i{background:#148256}.phase-line[data-tone=warn] i{background:#c47a28}.phase-line[data-tone=bad] i{background:#ba3e3c}.phase-line b{font-size:22px}.clock{font:12px var(--mono);color:var(--muted)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}button{font:inherit;font-weight:700;border-radius:8px;min-height:46px;cursor:pointer;border:1px solid transparent}button[disabled]{cursor:not-allowed}
+.start{color:#fff;background:var(--green)}.start:hover:not(:disabled){background:#075238}.start:disabled{color:#617269;background:#e4ebe5;border-color:#d8e2d8}
+.stop{color:#fff;background:var(--red);border-color:#872121}.stop:hover{background:#872121}
+.light{color:var(--green);background:#fff;border-color:#b0c7b7;min-height:38px;padding:4px 14px}.light:disabled{color:#829188;border-color:var(--line)}
+.notice{background:#f3f7f3;border-radius:8px;padding:9px 12px;color:#3c594a;font-size:13px;margin:10px 0}.notice[data-tone=bad]{background:#fff1ec;color:#8a361e}.notice[data-tone=good]{background:#e9f6ed;color:#175f47}.break{overflow-wrap:anywhere}
+.statuslist{margin:9px 0 0;padding-left:1.2rem;color:#805320;font-size:14px}.statuslist li{margin:3px 0}.statuslist[data-ok=true]{color:#175f47}
+.kv{justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #e9eee8;font-size:13px}.kv b{font:650 14px var(--mono)}.metrics{margin-top:12px}
+.badge{border:1px solid var(--line);border-radius:16px;padding:3px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
+.frame{width:100%;height:clamp(322px,40vw,470px);border:0;display:block;background:#f6f9f7}.scenefoot{padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.att{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 0}.att div{border-left:2px solid var(--line);padding-left:9px;color:var(--muted);font-size:12px;min-width:0}.att b{display:block;font:700 18px var(--mono);color:var(--ink)}
+.wiring{margin-top:16px}.wiring-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.leg{border:1px solid #e3ebe3;border-radius:8px;padding:10px 12px}.leg b{font-size:14px}.leg span{display:block;font:12px var(--mono);color:var(--muted)}
+.bottom{justify-content:space-between;gap:12px;padding-top:14px;flex-wrap:wrap}.msg{color:var(--muted);font-size:12px}.resetrow{margin-top:10px}.msg strong{color:var(--red)}[hidden]{display:none!important}
+.quick-stop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;padding:0 18px;box-shadow:0 4px 15px #52201e45}
+@media(max-width:790px){.columns{grid-template-columns:1fr}.wiring-grid{grid-template-columns:repeat(2,1fr)}.frame{height:340px}}
+@media(max-width:450px){.att{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}main{padding-bottom:72px}}
+</style></head><body>
+<header><div class="wrap"><nav><span class="brand">DOSO</span><span class="navsub">V67 / RK3588</span><a href="http://192.168.1.131:8092/" target="_blank" rel="noopener noreferrer">只读检测页 ↗</a></nav>
+<div class="hero"><div><small>MOTION CONTROL</small><h1>站立控制台</h1><p>10 秒平滑站立，随时一键失能。</p></div><div class="net" data-ok="false" id="net">正在连接</div></div></div></header>
+<main class="wrap"><div class="columns">
+<div class="stack">
+<section class="card pad">
+  <div class="card-top"><div><span class="section-id">01 / OPERATION</span><h2>运动操作</h2></div><span id="stamp" class="clock">等待状态</span></div>
+  <div id="phaseLine" class="phase-line"><i></i><b id="phase">状态未知</b></div>
+  <div class="controls">
+    <button type="button" id="start" class="start" disabled>一键启动站立</button>
+    <button type="button" id="stop" class="stop">■ 一键失能</button>
+  </div>
+  <div id="action" class="notice break" role="status" aria-live="polite">打开页面不会自动启动电机。</div>
+  <div id="resetrow" class="resetrow" hidden><button type="button" id="reset" class="light" disabled>解除保护锁定</button></div>
+  <div class="msg"><strong>提示：</strong>网页失能依赖网络，现场请保留独立硬件急停。</div>
+</section>
+<section class="card pad">
+  <span class="section-id">02 / STATUS</span><h2>状态与遥测</h2>
+  <ul class="statuslist break" id="reasons"><li>等待控制服务返回状态</li></ul>
+  <div class="metrics">
+    <div class="kv"><span>在线关节</span><b id="online">— / 12</b></div>
+    <div class="kv"><span>最旧关节反馈</span><b id="motorAge">—</b></div>
+    <div class="kv"><span>外置 IMU 帧龄</span><b id="imuAge">—</b></div>
+    <div class="kv"><span>最大关节速度</span><b id="speed">—</b></div>
+    <div class="kv"><span>起身进度</span><b id="prog">0%</b></div>
+  </div>
+</section>
+</div>
+<section class="card">
+  <div class="pad">
+    <div class="card-top"><div><span class="section-id">03 / LIVE POSE</span><h2>实时机械姿态</h2></div><span class="badge" id="poseBadge">等待数据</span></div>
+    <div class="att"><div>横滚<b id="roll">—</b></div><div>俯仰<b id="pitch">—</b></div><div>航向<b id="heading">—</b></div><div>倾角<b id="tilt">—</b></div></div>
+  </div>
+  <iframe id="cad" class="frame" src="/control/pose/?control=1" title="V67 实时机械模型"></iframe>
+  <div class="scenefoot">模型由 12 轴实测编码器与外置 IMU 驱动，灰色表示缺少新数据。</div>
+</section>
+</div>
+<section class="card pad wiring"><div class="card-top"><h3>实物接线</h3><span class="badge">CAN1 禁用</span></div>
+<div class="wiring-grid">
+  <div class="leg"><b>右前 FR</b><span>CAN6 · ID 1 / 2 / 3</span></div>
+  <div class="leg"><b>左前 FL</b><span>CAN6 · ID 4 / 5 / 6</span></div>
+  <div class="leg"><b>右后 RR</b><span>CAN2 · ID 1 / 2 / 3</span></div>
+  <div class="leg"><b>左后 RL</b><span>CAN3 · ID 1 / 2 / 3</span></div>
+</div></section>
+<div class="bottom"><span class="msg">关节顺序：髋 / 大腿 / 小腿。</span><span class="msg">启动后仅当前页面维持心跳，关闭页面自动失能。</span></div>
+</main>
+<button type="button" id="quickStop" class="stop quick-stop" hidden>■ 一键失能</button>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const labels={IDLE:'待机就绪',ARMING:'正在使能',RISING:'缓慢起身中',HOLDING:'站立保持中',TRIPPED:'已失能锁定'};
+const active=new Set(['ARMING','RISING','HOLDING']);
+let state=null,stateStart=-Infinity,csrf='',statusSerial=0,lease='',generation=0,heartbeatBusy=false,actionPending=false,stopsPending=0,nextPoll=null;
+const finite=Number.isFinite,now=()=>performance.now(),ageThresh=2000,origin=location.origin;
+const rad=x=>finite(x)?(x*180/Math.PI).toFixed(1)+'°':'—';
+function setMsg(s,tone=''){ $('action').textContent=s;$('action').dataset.tone=tone }
+function inFrame(t){const win=$('cad').contentWindow;if(win)win.postMessage({type:'v67-control-pose',telemetry:t},origin)}
+
+function render(){
+ const valid=state&&now()-stateStart<ageThresh;
+ const s=valid?state:null,phase=s?.state??'',t=s?.telemetry,elapsed=now()-stateStart;
+ $('net').textContent=valid?'板端已连接':'连接断开';$('net').dataset.ok=String(!!valid);
+ $('stamp').textContent=valid?'延迟 '+Math.round(elapsed)+' ms':'无数据';
+ $('phase').textContent=s?(labels[phase]??phase):'状态未知';
+ $('phaseLine').dataset.tone=phase==='TRIPPED'?'bad':active.has(phase)||s?.ready===true?'good':'warn';
+
+ const canStart=!!(s&&s.ready===true&&phase==='IDLE'&&!actionPending&&!stopsPending&&!lease&&csrf&&!document.hidden);
+ $('start').disabled=!canStart;
+ $('start').textContent=active.has(phase)?(labels[phase]||'运行中'):'一键启动站立';
+ $('resetrow').hidden=phase!=='TRIPPED';
+ $('reset').disabled=!(s?.can_reset===true&&!actionPending&&!stopsPending&&!lease);
+
+ const reasons=Array.isArray(s?.reasons)?s.reasons.filter(x=>typeof x==='string'&&x.trim()):[];
+ const okList=s&&reasons.length===0&&(s.ready===true||active.has(phase));
+ $('reasons').dataset.ok=String(!!okList);
+ const list=reasons.length?reasons:[!s?'等待板端状态':s.ready===true?'全部就绪，可直接点击「一键启动站立」':active.has(phase)?'运动中，安全底线保护生效':'当前不可启动'];
+ $('reasons').replaceChildren(...list.map(x=>{const li=document.createElement('li');li.textContent=x;return li}));
+
+ const ages=Array.isArray(t?.joint_age_ms)&&t.joint_age_ms.length===12?t.joint_age_ms:null;
+ const agems=a=>finite(a)&&a>=0?Math.round(a+elapsed)+' ms':'—';
+ $('motorAge').textContent=ages&&ages.every(x=>finite(x)&&x>=0)?agems(Math.max(...ages)):'—';
+ $('imuAge').textContent=agems(t?.imu_age_ms);
+ $('speed').textContent=finite(t?.speed_rad_s)?Math.abs(t.speed_rad_s).toFixed(2)+' rad/s':'—';
+ $('prog').textContent=finite(s?.progress)?Math.round(s.progress*100)+'%':'0%';
+
+ const g=t?.gravity_body,n=Array.isArray(g)&&g.length===3&&g.every(finite)?Math.hypot(...g):0;
+ const timedImu=finite(t?.imu_age_ms)&&t.imu_age_ms>=0&&t.imu_age_ms+elapsed<ageThresh;
+ const gi=timedImu&&n>=.95&&n<=1.05;
+ const quat=t?.quat_wxyz,qn=Array.isArray(quat)&&quat.length===4&&quat.every(finite)?Math.hypot(...quat):0;
+ const qw=gi&&qn>=.9&&qn<=1.1?quat.map(x=>x/qn):null;
+ $('heading').textContent=qw?rad(Math.atan2(2*(qw[0]*qw[3]+qw[1]*qw[2]),1-2*(qw[2]**2+qw[3]**2))):'—';
+ $('roll').textContent=gi?rad(Math.atan2(-g[1],-g[2])):'—';
+ $('pitch').textContent=gi?rad(Math.asin(Math.max(-1,Math.min(1,g[0]/n)))):'—';
+ $('tilt').textContent=gi?rad(Math.acos(Math.max(-1,Math.min(1,-g[2]/n)))):timedImu&&finite(t?.tilt_deg)?t.tilt_deg.toFixed(1)+'°':'—';
+
+ const q=Array.isArray(t?.q_rad)&&t.q_rad.length===12?t.q_rad:null;
+ const fresh=q&&ages?q.filter((v,i)=>finite(v)&&finite(ages[i])&&ages[i]>=0&&ages[i]+elapsed<ageThresh).length:0;
+ $('online').textContent=fresh+' / 12';
+ $('poseBadge').textContent=fresh+' / 12 关节'+(gi?' · IMU 正常':' · 等待 IMU');
+ inFrame(!t?null:{q_rad:q,joint_age_ms:ages?.map(a=>finite(a)&&a>=0?a+elapsed:null),gravity_body:gi?g:null,quat_wxyz:qw,imu_age_ms:finite(t.imu_age_ms)&&t.imu_age_ms>=0?t.imu_age_ms+elapsed:null});
+}
+
+async function req(path,method='GET',body,token=csrf,timeout=1500){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),timeout);
+ try{
+  const opts={method,mode:'same-origin',credentials:'same-origin',cache:'no-store',redirect:'error',signal:ctl.signal};
+  if(method==='POST'){opts.headers={'Content-Type':'application/json','X-CSRF-Token':token};opts.body=JSON.stringify(body??{})}
+  const r=await fetch('/api/control/'+path,opts);const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.ok===false){const err=Error(typeof j.error==='string'?j.error:typeof j.reason==='string'?j.reason:'请求失败（'+r.status+'）');err.status=r.status;throw err}
+  return j;
+ }finally{clearTimeout(timer)}
+}
+
+async function fetchState(){
+ const serial=++statusSerial,started=now();
+ try{
+  const r=await req('state');
+  if(serial!==statusSerial)return;
+  if(typeof r.state!=='string')throw Error('状态格式无效');
+  csrf=typeof r.csrf==='string'?r.csrf:'';state=r;stateStart=started;
+  if(lease&&!active.has(r.state)&&!actionPending){loseLease();setMsg('板端已停止运行。')}
+ }catch(e){if(serial===statusSerial){state=null;stateStart=-Infinity}}
+ if(serial===statusSerial)render();
+}
+
+async function poll(){clearTimeout(nextPoll);if(!document.hidden)await fetchState();nextPoll=setTimeout(poll,280)}
+function loseLease(){lease='';generation++}
+
+async function stopNow(){
+ loseLease();stopsPending++;render();setMsg('正在向 12 台电机发送失能指令…');const ticket=generation;
+ try{
+  if(!csrf)await fetchState();
+  try{await req('stop','POST',{})}catch(e){if(e.status!==403)throw e;await fetchState();await req('stop','POST',{})}
+  if(ticket===generation)setMsg('已发送全机失能指令。','good');
+ }catch(e){if(ticket===generation)setMsg('失能请求未确认，请使用硬件急停：'+e.message,'bad')}
+ try{await fetchState()}finally{stopsPending--;render()}
+}
+
+$('stop').onclick=$('quickStop').onclick=stopNow;
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{$('quickStop').hidden=e.intersectionRatio>=.98},{threshold:[0,.98,1]}).observe($('stop'));
+else $('quickStop').hidden=false;
+
+$('start').onclick=async()=>{
+ if($('start').disabled)return;
+ const ticket=++generation;++statusSerial;actionPending=true;render();setMsg('正在请求启动站立…');
+ try{
+  const r=await req('start','POST',{},csrf);
+  if(ticket!==generation||document.hidden){await stopNow();return}
+  if(r.ok!==true||typeof r.lease!=='string'||!r.lease)throw Error('未取得运行会话');
+  lease=r.lease;setMsg('已启动 10 秒缓慢站立，本页维持运行心跳。','good');
+ }catch(e){
+  if(ticket===generation){
+   if(!e.status){await stopNow();setMsg('启动通信中断，已自动失能：'+e.message,'bad')}
+   else setMsg('启动被拒绝：'+e.message,'bad');
+  }
+ }finally{actionPending=false;await fetchState()}
+};
+
+$('reset').onclick=async()=>{
+ if($('reset').disabled)return;
+ actionPending=true;render();
+ try{await req('reset','POST',{});setMsg('已解除锁定，回到待机。','good')}
+ catch(e){setMsg('解除锁定失败：'+e.message,'bad')}
+ finally{actionPending=false;await fetchState()}
+};
+
+async function heartbeat(){
+ if(heartbeatBusy||!lease||document.hidden)return;
+ if(!state||now()-stateStart>=ageThresh){
+  if(actionPending)return;
+  loseLease();setMsg('板端连接中断，心跳已停止。','bad');render();return;
+ }
+ if(!active.has(state.state))return;
+ const token=lease,ticket=generation;heartbeatBusy=true;
+ try{await req('heartbeat','POST',{lease:token},csrf,800)}
+ catch(e){if(ticket===generation&&lease===token){loseLease();setMsg('心跳中断，板端将自动失能。','bad');render()}}
+ finally{heartbeatBusy=false}
+}
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(lease||actionPending)setMsg('页面已切走，心跳停止。','bad');loseLease();render()}else{fetchState()}});
+window.addEventListener('pagehide',()=>{loseLease()});
+$('cad').addEventListener('load',render);
+setInterval(heartbeat,300);setInterval(render,180);poll();
+})();
+</script></body></html>

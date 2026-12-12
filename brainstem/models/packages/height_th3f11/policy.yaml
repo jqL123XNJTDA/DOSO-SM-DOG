@@ -1,0 +1,27 @@
+schema_version: 2
+name: height_th3f11
+description: "Thunder V4 TH3F11 body-height policy (58-D W5, 0.15~0.44057m conservative floor; trained down to 0.10m)"
+kind: locomotion
+robot: thunder_v4
+joint_order: thunder_leg_major
+model:
+  file: "../../height/height_th3f11_policy.onnx"
+  sha256: "0d8a2d0a83d895063b78010dff394ce8f4b992afa5119ebd77cb7eba9a5873dc"
+kinematics:
+  standing_pose: [-0.12, -0.93, 1.96, 0.12, 0.93, -1.96, 0.12, 0.93, -1.96, -0.12, -0.93, 1.96, 0.0, 0.0, 0.0, 0.0]
+inputs:
+  - { tensor: observation, clip: [-100.0, 100.0], obs: [ang_vel, gravity, cmd_vel, cmd_height, dof_pos_16_zero_wheels, dof_vel_16, last_action] }
+outputs: { action_tensor: action }
+action_decode:
+  scale_per_group: [0.125, 0.25, 0.25, 5.0]
+  raw_clip: [-100.0, 100.0]
+  force_zero_wheel_on_stop: false
+gains:
+  kp: { hip: 100.0, thigh: 100.0, calf: 100.0 }
+  kd: { hip: 5.0, thigh: 5.0, calf: 5.0, wheel: 1.0 }
+command_limits:
+  vx_max: 1.5
+  vy_max: 0.6
+  yaw_max: 1.0
+capabilities:
+  body_height: { default_m: 0.44057, min_m: 0.15, max_m: 0.44057, rate_mps: 0.12, handover_frames: 40 }

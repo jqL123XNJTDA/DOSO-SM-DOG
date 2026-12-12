@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143837"><title>实时姿态 · V67 机器狗</title>
+<link rel="stylesheet" href="./live.css"><script defer src="./live_math.js"></script><script defer src="./fold_geometry.js"></script><script defer src="./live_viewer.js"></script>
+</head><body>
+<header><div><a href="/">‹ 检测页</a><span>V67 &nbsp;/&nbsp; RK3588</span><strong>只读遥测</strong></div></header>
+<main>
+<p class="kicker">运动学观测</p><h1>机器狗实时姿态</h1>
+<p class="lede">通过电机输出轴角和外置 IMU 查看机身转动、逐腿关节变化。图中机身中心固定，无法测出整机平移、离地高度或脚是否着地。</p>
+<div class="layout"><section class="panel scene" aria-label="整机姿态视图">
+  <div class="scenehead"><div><small>整机模型</small><h2>V67 机械结构</h2></div><span id="renderStatus">正在加载模型</span></div>
+  <div id="stage" data-renderer="loading" data-live-joints="0" data-driven-links="0" data-imu="fixed">
+    <canvas id="liveCanvas" aria-hidden="true"></canvas><canvas id="guideCanvas" tabindex="0" aria-label="V67 三维姿态，拖动或按方向键旋转；滚轮缩放"></canvas>
+    <span id="viewBadge">整机斜视</span><span id="poseModeBadge">实时 · CAD 收拢估算</span><p id="sceneError" hidden></p>
+  </div>
+  <div class="toolbar" aria-label="视角"><div><button data-view="orbit" aria-pressed="true">整机</button><button data-view="front" aria-pressed="false">正视</button><button data-view="side" aria-pressed="false">侧视</button></div><div><button id="zoomOut" aria-label="缩小">−</button><button id="zoomIn" aria-label="放大">＋</button><button id="homeView">复位</button></div></div>
+  <p class="legend"><span><i class="key active"></i>按假设估算</span><span><i class="key extrap"></i>本段或上游超出仿真范围</span><span><i class="key unknown"></i>缺少数据或标定，仅作轮廓参考</span></p>
+</section>
+<aside><section class="panel summary"><small>传感器</small><h2>实时数据</h2><div class="metric"><span>电机角度有更新</span><b id="motorCount">0 / 12</b></div><div class="metric"><span>外置 IMU</span><b id="imuStatus">等待数据</b></div><div class="axes" id="attitudes"><div>横滚<strong id="roll">—</strong></div><div>俯仰<strong id="pitch">—</strong></div><div>偏航<strong id="yaw">—</strong></div></div><p class="fine">以上三个角按传感器坐标系显示。需要固定好 IMU，并使其轴向与模型一致，才能从传感器转动推算机身转动。</p>
+<div class="imuActions"><button id="imuDirect" aria-pressed="false" disabled>按 IMU 当前姿态预览机身</button><button id="imuReset" disabled>以此刻为机身朝向参考</button><button id="imuClear" disabled>固定机身朝向</button></div><p id="imuMode" class="note" role="status">机身按固定朝向显示</p></section>
+<section class="panel summary"><small>参考数据</small><h2>标定与预览</h2><p id="refStatus">正在核对 12 个关节的参考角</p>
+<label class="switch"><input type="checkbox" id="cadFold" checked>使用 CAD 收拢估算（忽略软包）</label><p id="cadSummary" class="fine">正在匹配当前机械模型的收拢角</p>
+<button type="button" id="cadShape" aria-pressed="false" disabled>查看静态 CAD 贴近姿势</button>
+<label class="switch"><input type="checkbox" id="preview" checked>启用关节方向假设预览</label><p class="fine">各轴默认 +1。CAD 估算只用于观察，已应用的手量膝角优先。取消 CAD 选项后，恢复严格仿真范围。</p>
+<details><summary>其他预览</summary><button id="demo" aria-pressed="false">整机试算（使用示例膝角）</button></details><p class="note" id="modeStatus">等待实机关节新帧</p></section></aside></div>
+<section class="panel readings"><div class="tablehead"><div><p class="kicker">编码器</p><h2>12 关节实时读数</h2></div><span>单位 °</span></div><p>原始角保留圈数。Δ 是相对各自采集参考的电机输出轴角差。髋与大腿的模型参考为 0°；小腿单独收拢采集。灰色肢段采用固定示意角，有任一上游关节缺少估算时，整段不会标为实时。</p>
+<div class="scroll"><table><thead><tr><th>腿位 / 接线</th><th>关节 / ID</th><th>原始角</th><th>Δ 电机角</th><th>模型估算角</th><th>假设正向</th><th>状态</th></tr></thead><tbody id="jointRows"></tbody></table></div>
+<details id="kneeOptions"><summary>可选 · 实测每条小腿贴合时的夹角</summary>
+<div class="measureGuide"><img src="./fold_landmarks.webp" alt="V67 右前腿正侧投影，标出大腿屈伸轴 H、膝轴 K 和脚垫球心 F；K 为量角顶点">
+<div><h3>只量 ∠HKF，一条腿一个数</h3><ol><li>托稳机身、让脚悬空，确认电机失能。把小腿轻靠到原来采集时的同一位置，避开夹点，不挤压软包。</li><li>沿膝轴正对腿的屈伸平面拍侧面照，标出大腿屈伸轴心 H、膝轴心 K 和脚垫球心 F。H 在大腿根部，避开髋侧摆轴。</li><li>量从 K 指向 H 与从 K 指向 F 的两条射线之间的内夹角 α，取 0° 至 180°。大腿不用放水平。不要量杆件外边、脚尖或补角。</li></ol><p>图中是模型取点示意，未测实物角。若大腿水平向后，模型对应脚垫球心位于 HK 连线下方。实物折到了另一侧时请勿套用此换算。必须复现当时的贴合位置，角度才能和那一次的编码器读数配对。</p></div></div>
+<div id="kneeInputs"></div>
+<div class="foldStore"><button type="button" id="saveFolds" disabled>保存已应用的实测角到本浏览器</button><button type="button" id="clearFolds" disabled>清除实测角和本机记录</button><span id="foldStorageMsg" role="status"></span></div>
+<p>只保存手量的 α，换算结果与采集的原始电机角配对。刷新后可再开启方向假设预览。本机入口与板卡地址分别保存。方向、示例和临时手填值均不保存。小腿按模型外传动 2∶1 换算，正方向仍须核对。</p>
+</details></section>
+<footer>V67 机械模型 · 页面仅发送 HTTP 读取请求，不改参数或电机零位，不运行运动策略。 <a href="/calibration-model/">查看摆位参考 ↗</a></footer>
+</main></body></html>

@@ -1,0 +1,11 @@
+# Example udev rules for RDK S100P Thunder robot (/etc/udev/rules.d/99-doso-hardware.rules)
+# Generate exact vendor/product/serial entries automatically with:
+#   sudo /opt/doso/libexec/setup-udev.sh --list
+#   sudo /opt/doso/libexec/setup-udev.sh --name imu --hint CP210
+#   sudo /opt/doso/libexec/setup-udev.sh --name yunzhuo --hint YUNZHUO
+
+# Hipnuc Hi91 IMU (typical CP210x / CH340 USB-UART bridge — fill exact ATTRS{serial}!)
+# SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="REPLACE_WITH_IMU_SERIAL", MODE="0660", GROUP="dialout", SYMLINK+="imu"
+
+# YunZhuo SBUS receiver USB-UART bridge (fill exact ATTRS{serial}!)
+# SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", ATTRS{serial}=="REPLACE_WITH_YUNZHUO_SERIAL", MODE="0660", GROUP="dialout", SYMLINK+="yunzhuo"

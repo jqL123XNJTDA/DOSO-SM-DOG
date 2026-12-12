@@ -1,0 +1,11 @@
+[Unit]
+Description=DOSO Brainstem Periodic Health Watchdog Check
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=DOSO_BRAINSTEM_WATCHDOG_ON_FAILURE=0
+ExecStart=/opt/doso/bin/doso-brainstem-watchdog.sh
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=doso-brainstem-watchdog

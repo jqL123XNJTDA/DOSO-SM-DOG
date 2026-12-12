@@ -1,0 +1,12 @@
+[Unit]
+Description=DOSO Boot Self-Check Voice Announcement
+After=doso-brainstem.service xiaosuan-xiaozhi-8780.service
+
+[Service]
+Type=oneshot
+User=sunrise
+Group=sunrise
+ExecStart=/usr/bin/python3 /opt/doso/libexec/doso-boot-announce.py
+
+[Install]
+WantedBy=multi-user.target

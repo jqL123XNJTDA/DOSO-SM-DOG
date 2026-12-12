@@ -1,0 +1,40 @@
+# 本地依赖与临时工作目录（不入库）
+/.sim-deps/
+/tmp/
+/rk3588-lope12.tar.gz
+/pelican-ride.html
+
+# 仿真运行产物（视频、轨迹与中间输出）
+/simulation/supported/
+/simulation/supported_stand/
+/simulation/arm64/
+/simulation/hold30/
+/simulation/policy_fit/
+/simulation/*.mp4
+/simulation/*.gif
+/simulation/*.webp
+/simulation/*.csv
+
+# 构建与语言缓存
+**/target/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.log
+
+# 凭据与密钥防误提交
+*.key
+*.pem
+*.p12
+*.pfx
+*.env.local

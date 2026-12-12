@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#132c32"><title>V67 整机标定参考 · DOSO</title>
+<link rel="stylesheet" href="./viewer.css"><script defer src="./viewer.js"></script></head>
+<body><header><div class="bar"><a class="home" href="/" aria-label="返回检测页">‹ 检测页</a><span class="hair"></span><b class="brand">DOSO</b><span class="v67">V67</span><span class="readonly"><i></i> 仅供对照</span></div></header>
+<main><div class="intro"><p class="eyebrow">V67 &nbsp; / &nbsp; 关节标定</p><h1>整机摆位参考</h1><p>采髋和大腿时，可对照正视图把髋摆正，再切到侧视图让大腿转轴和膝轴等高，膝轴朝机尾。小腿保持自然即可。图中 60° 仅用于单独核对膝角。</p><p style="display:flex;flex-wrap:wrap;gap:.5rem 1.5rem"><a class="home" style="color:#096052;text-decoration:underline;font-weight:650" href="/#hip-thigh-calibration" target="_top">进入髋和大腿逐腿采集 →</a><a class="home" style="color:#096052;text-decoration:underline;font-weight:650" href="/#fold-calibration" target="_top">进入小腿收拢参考采集 →</a></p></div>
+<div class="work"><section class="viewport" aria-label="整机三维参考模型">
+<div class="vhead"><div><span class="statusdot"></span><strong>整机模型</strong><small id="renderState" role="status">载入机械网格中</small></div><span class="ortho">正交投影</span></div>
+<div id="stage" class="stage"><img id="fallback" src="./reference.webp" alt="V67 整机标定静态对照图，髋和大腿为零度，膝轴到脚垫球心线向前下倾六十度">
+<canvas id="model" aria-label="V67 三维模型，可用鼠标或手指拖动旋转" tabindex="0"></canvas>
+<canvas id="overlay" aria-hidden="true"></canvas><div id="viewBadge">整机斜视</div></div>
+<div class="controls"><div class="views" role="group" aria-label="观察视角"><button type="button" data-view="orbit" aria-pressed="true">整机</button><button type="button" data-view="side" aria-pressed="false">选中腿侧视</button><button type="button" data-view="front" aria-pressed="false">正视</button></div>
+<div class="zoom"><button aria-label="缩小" id="out" title="缩小">−</button><button aria-label="放大" id="in" title="放大">+</button><button id="reset">复位</button></div></div>
+<div class="legend"><span><i class="amber"></i>选中腿测量线</span><span><i class="dash"></i>机身向前水平线</span><a href="./reference.webp" target="_blank" rel="noopener">打开摆位对照图</a><small>拖动旋转 · 滚轮或双指缩放</small></div>
+</section><aside><div class="asideHead"><span class="eyebrow">参考设置</span><span class="pill">URDF</span></div><h2>选择要核对的腿</h2>
+<div class="leggrid" role="group" aria-label="选择参考腿">
+<button type="button" data-leg="FR" aria-pressed="true"><b>右前</b><span>FR</span></button><button type="button" data-leg="FL" aria-pressed="false"><b>左前</b><span>FL</span></button>
+<button type="button" data-leg="RR" aria-pressed="false"><b>右后</b><span>RR</span></button><button type="button" data-leg="RL" aria-pressed="false"><b>左后</b><span>RL</span></button></div>
+<div class="measure"><span>膝轴 → 脚垫球心</span><b>60<small>°</small></b><p>从朝机头的水平线向下量，顶点放在膝轴中心。</p></div>
+<div class="targetHead"><h3 id="legTitle">右前目标关节角</h3><em id="bus">CAN6</em></div>
+<table><thead><tr><th>关节</th><th>电机</th><th>模型目标</th></tr></thead><tbody>
+<tr><td>髋侧摆</td><td id="id0">ID 1</td><td>0°</td></tr><tr><td>大腿</td><td id="id1">ID 2</td><td>0°</td></tr><tr><td>小腿</td><td id="id2">ID 3</td><td id="knee">+38.89°</td></tr></tbody></table>
+<p class="dim">目标角按模型关节定义。电机的原始角受安装方向、偏置和外部传动影响。</p></aside></div>
+<section class="guide"><div class="guidehead"><div><p class="eyebrow">实物核对</p><h2>按轴心摆位</h2></div><span>前后左右以机器狗自身为准</span></div>
+<div class="steps"><article><b class="no">01</b><h3>机身托平，四足悬空</h3><p>使用稳固支架，确认运动程序已停、电机未使能。让腿部屈伸轴与机身左右方向平行，髋侧摆取 0°。</p></article>
+<article><b class="no">02</b><h3>大腿水平向后</h3><p>切到“选中腿侧视”。从侧面看，大腿转轴和膝轴两点等高，膝在后、大腿转轴在前。大腿模型角为 0°。</p></article>
+<article><b class="no">03</b><h3>小腿向前下方收拢</h3><p>从膝轴向脚垫球心连线，量出向下的 60°。逐个小幅核对关节，避开夹点和限位，不要用力将小腿压贴大腿。</p></article></div>
+<div class="direction"><b id="dirTitle">右前正方向</b><span id="dir">髋角增加时足端向右；大腿角增加时膝部向上；小腿角增加时足端向后下。</span></div></section>
+<footer>V67 · 机械结构参考 <span>本页不连接 CAN 或 IMU，不记录或写入电机零位。</span></footer>
+</main><noscript><p>浏览器未运行脚本。当前仅显示静态对照图。</p></noscript></body></html>

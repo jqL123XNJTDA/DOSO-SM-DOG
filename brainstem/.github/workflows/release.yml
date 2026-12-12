@@ -1,0 +1,189 @@
+name: DOSO Brainstem Release (Universal ARM64)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build & publish (e.g. v0.0.6; defaults to current ref)"
+        required: false
+        type: string
+      channel:
+        description: "DOSO Cloud OTA channel (auto: vX.Y.Z -> stable, -qa/-rc -> qa, -dev -> dev)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - stable
+          - qa
+          - dev
+      publish_github_release:
+        description: "Create/update GitHub Release with build archives (false = dry-run compile & package only)"
+        required: false
+        default: true
+        type: boolean
+      sync_ota:
+        description: "Sync ARM64 archive to DOSO private OSS & Cloud OTA"
+        required: false
+        default: true
+        type: boolean
+      auto_rollout:
+        description: "Auto-rollout mode after sync (canary: auto-deliver to canary ring, prod manual; none: register only)"
+        required: false
+        default: "canary"
+        type: choice
+        options:
+          - canary
+          - none
+
+permissions:
+  contents: write
+
+jobs:
+  release-arm64:
+    # Universal GLIBC 2.31 build runs on Ubuntu 20.04 (Jetson NX), Ubuntu 22.04 (RDK S100), and 24.04+.
+    # Runs on our dedicated Aliyun Shanghai self-hosted builder (zero private-repo GitHub Actions minutes cost).
+    runs-on: [self-hosted, linux, x64, doso-builder]
+    env:
+      CYCLONEDDS_ROOT: off
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+      CARGO_TARGET_DIR: /home/ghrunner/cargo-target-brainstem
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release tag
+        id: meta
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.tag }}" ]; then
+            TAG="${{ inputs.tag }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+          else
+            TAG="v$(tr -d '[:space:]' < VERSION)"
+          fi
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+          echo "commit=$(git rev-parse --short HEAD)" >> "${GITHUB_OUTPUT}"
+          echo "Release tag: ${TAG} ($(git rev-parse --short HEAD))"
+
+      - name: Configure git transport for DOSO-SDK
+        shell: bash
+        env:
+          DOSO_SDK_DEPLOY_KEY: ${{ secrets.DOSO_SDK_DEPLOY_KEY }}
+        run: |
+          git config --global --unset-all url."git@github.com:Kitjesen/DOSO-SDK.git".insteadOf || true
+          git config --global --unset-all core.sshCommand || true
+          if git ls-remote --exit-code https://github.com/Kitjesen/DOSO-SDK.git HEAD >/dev/null 2>&1; then
+            echo "DOSO-SDK reachable via HTTPS; using direct HTTPS fetch."
+          elif [ -n "${DOSO_SDK_DEPLOY_KEY}" ]; then
+            mkdir -p ~/.ssh
+            printf '%s\n' "${DOSO_SDK_DEPLOY_KEY}" > ~/.ssh/doso_sdk_key
+            chmod 600 ~/.ssh/doso_sdk_key
+            ssh-keyscan -t ed25519,rsa github.com >> ~/.ssh/known_hosts 2>/dev/null
+            git config --global core.sshCommand "ssh -i ~/.ssh/doso_sdk_key -o IdentitiesOnly=yes"
+            git config --global url."git@github.com:Kitjesen/DOSO-SDK.git".insteadOf "https://github.com/Kitjesen/DOSO-SDK.git"
+            git config --global url."git@github.com:Kitjesen/DOSO-SDK.git".insteadOf "https://github.com/Kitjesen/DOSO-SDK"
+          fi
+
+      - name: Verify pre-installed ARM64 cross-build toolchain
+        shell: bash
+        run: |
+          export PATH="$HOME/.cargo/bin:/usr/local/bin:$PATH"
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          rustc --version
+          cargo --version
+          zig version
+          cargo-zigbuild --version
+          protoc --version
+          gh --version
+          python3 --version
+
+      - name: Build universal ARM64 release binaries (GLIBC 2.31+)
+        shell: bash
+        run: |
+          cargo zigbuild --release --locked \
+            --target aarch64-unknown-linux-gnu.2.31 \
+            -p doso-brainstem -p doso-cli
+
+      - name: Verify ARM64 ELF & GLIBC <= 2.31 symbol compatibility
+        shell: bash
+        run: |
+          python3 - \
+            "${CARGO_TARGET_DIR}/aarch64-unknown-linux-gnu/release/doso-brainstem" \
+            "${CARGO_TARGET_DIR}/aarch64-unknown-linux-gnu/release/doso-cli" <<'PY'
+          import re
+          import subprocess
+          import sys
+
+          MAX_GLIBC = (2, 31, 0)
+          for bin_path in sys.argv[1:]:
+              hdr = subprocess.check_output(["readelf", "-h", bin_path], text=True)
+              if "AArch64" not in hdr:
+                  raise SystemExit(f"ERROR: {bin_path} is not an AArch64 ELF binary")
+              ver_out = subprocess.check_output(["readelf", "-V", bin_path], text=True)
+              versions = set()
+              for m in re.finditer(r"GLIBC_(\d+)\.(\d+)(?:\.(\d+))?", ver_out):
+                  versions.add((int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)))
+              too_new = sorted(v for v in versions if v > MAX_GLIBC)
+              max_seen = max(versions) if versions else (0, 0, 0)
+              ver_label = f"{max_seen[0]}.{max_seen[1]}" + (f".{max_seen[2]}" if max_seen[2] else "")
+              print(f"{bin_path}: AArch64 ELF OK, max required GLIBC_{ver_label}")
+              if too_new:
+                  bad = ", ".join(
+                      f"GLIBC_{a}.{b}" + (f".{c}" if c else "") for a, b, c in too_new
+                  )
+                  raise SystemExit(f"ERROR: {bin_path} requires symbols newer than GLIBC 2.31: {bad}")
+          PY
+
+      - name: Package release archives & SHA256SUMS
+        shell: bash
+        run: |
+          rm -rf dist
+          python3 scripts/package_release.py \
+            --tag "${{ steps.meta.outputs.tag }}" \
+            --commit "${{ steps.meta.outputs.commit }}" \
+            --bin-dir "${CARGO_TARGET_DIR}/aarch64-unknown-linux-gnu/release" \
+            --out-dir dist
+          ls -lh dist/
+          cat dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.publish_github_release != false }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" dist/*.tar.gz dist/SHA256SUMS.txt --clobber
+            gh release edit "${RELEASE_TAG}" --notes-file dist/RELEASE_NOTES.md
+          else
+            gh release create "${RELEASE_TAG}" dist/*.tar.gz dist/SHA256SUMS.txt \
+              --title "DOSO Brainstem ${RELEASE_TAG}" \
+              --notes-file dist/RELEASE_NOTES.md
+          fi
+
+      - name: Sync ARM64 firmware to DOSO Cloud OTA & Private OSS
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.sync_ota != false }}
+        shell: bash
+        env:
+          DOSO_OTA_CLOUD_URL: ${{ vars.DOSO_OTA_CLOUD_URL || 'https://api.dosorobotics.com/ota' }}
+          DOSO_OSS_BUCKET: ${{ vars.DOSO_OSS_BUCKET || 'doso-ota-prod-shanghai' }}
+          DOSO_OSS_ENDPOINT: ${{ vars.DOSO_OSS_ENDPOINT || 'oss-cn-shanghai.aliyuncs.com' }}
+          DOSO_OSS_ACCESS_KEY_ID: ${{ secrets.DOSO_OSS_ACCESS_KEY_ID }}
+          DOSO_OSS_ACCESS_KEY_SECRET: ${{ secrets.DOSO_OSS_ACCESS_KEY_SECRET }}
+          DOSO_RELEASE_API_TOKEN: ${{ secrets.DOSO_RELEASE_API_TOKEN }}
+        run: |
+          python3 scripts/publish_cloud_ota.py \
+            --tag "${{ steps.meta.outputs.tag }}" \
+            --archive "dist/doso-brainstem-${{ steps.meta.outputs.tag }}-linux-arm64.tar.gz" \
+            --channel "${{ inputs.channel || 'auto' }}" \
+            --hw-rev "arm64-universal" \
+            --auto-rollout "${{ inputs.auto_rollout || 'canary' }}" \
+            --overwrite

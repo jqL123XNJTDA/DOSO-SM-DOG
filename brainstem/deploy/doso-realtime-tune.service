@@ -1,0 +1,11 @@
+[Unit]
+Description=DOSO Domain A/B Realtime IRQ & CPU Performance Tuning
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/doso/libexec/tune-realtime-irq.sh
+
+[Install]
+WantedBy=multi-user.target

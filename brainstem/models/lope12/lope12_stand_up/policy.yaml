@@ -1,0 +1,29 @@
+schema_version: 2
+name: lope12_prone_stand_up
+kind: stand_up
+robot: lope12
+joint_order: thunder_leg_major
+model: { file: policy.onnx, sha256: 5d7e67a1adcb3d6374de0928c44cc337870c376cf3fd6a80ba8abc70613566c6, step_dt_s: 0.02 }
+kinematics:
+  standing_pose: [0.0, -0.611, 1.25, 0.0, 0.611, -1.25, 0.0, -0.611, 1.25, 0.0, 0.611, -1.25, 0.0, 0.0, 0.0, 0.0]
+inputs:
+  - tensor: obs
+    clip: [-100, 100]
+    obs:
+      - { source: gyro_rad_s, scale: 0.25, pre_clip: [-400, 400] }
+      - gravity
+      - cmd_vel
+      - dof_pos_12
+      - { source: joint_vel, scale_per_group: [0.05, 0.05, 0.05, 0.05], legs_only: true, pre_clip: [-2000, 2000] }
+      - last_action_12
+outputs: { action_tensor: actions }
+action_decode:
+  raw_clip: [-100, 100]
+  scale_per_group: [0.125, 0.25, 0.25, 0]
+  lower_limits: [-1.05, -3.1416, 0.4, -1.05, -1.5708, -2.1, -1.05, -1.5708, 0.4, -1.05, -3.1416, -2.1, 0.0, 0.0, 0.0, 0.0]
+  upper_limits: [1.05, 1.5708, 2.1, 1.05, 3.1416, -0.4, 1.05, 3.1416, 2.1, 1.05, 1.5708, -0.4, 0.0, 0.0, 0.0, 0.0]
+gains:
+  kp: [40.0, 40.0, 60.0, 40.0, 40.0, 60.0, 40.0, 40.0, 60.0, 40.0, 40.0, 60.0, 0.0, 0.0, 0.0, 0.0]
+  kd: [0.8, 0.8, 1.5, 0.8, 0.8, 1.5, 0.8, 0.8, 1.5, 0.8, 0.8, 1.5, 0.0, 0.0, 0.0, 0.0]
+  stand_kp: [40.0, 40.0, 60.0, 40.0, 40.0, 60.0, 40.0, 40.0, 60.0, 40.0, 40.0, 60.0, 0.0, 0.0, 0.0, 0.0]
+  stand_kd: [0.8, 0.8, 1.5, 0.8, 0.8, 1.5, 0.8, 0.8, 1.5, 0.8, 0.8, 1.5, 0.0, 0.0, 0.0, 0.0]

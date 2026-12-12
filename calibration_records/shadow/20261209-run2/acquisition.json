@@ -1,0 +1,98 @@
+{
+  "clock": "board CLOCK_MONOTONIC",
+  "duration_requested_s": 30,
+  "position_register": "0x7019",
+  "velocity_register": "0x701b",
+  "calibration_sha256": "786a8f1dd7f68b3fa46e458ea5184d8baee32ff22ba9ac01b8ae5d3a2735fe3a",
+  "imu_mount": "identity, unverified",
+  "actuation": false,
+  "child_restrictions": [
+    "-p",
+    "User=nobody",
+    "-p",
+    "NoNewPrivileges=yes",
+    "-p",
+    "PrivateDevices=yes",
+    "-p",
+    "RestrictAddressFamilies=AF_UNIX",
+    "-p",
+    "CapabilityBoundingSet=",
+    "-p",
+    "SystemCallFilter=~socket socketpair",
+    "-p",
+    "ProtectSystem=strict",
+    "-p",
+    "ProtectHome=yes"
+  ],
+  "duration_s": 30.001448100999994,
+  "outputs": {
+    "skip": 6,
+    "shadow": 5979
+  },
+  "imu_source": "exclusive_readonly_hi91",
+  "start_window_failed_counts": {
+    "FR_knee": 5979,
+    "FL_knee": 5979,
+    "RR_knee": 5979,
+    "RL_knee": 5979
+  },
+  "can": {
+    "physical_spi_to_linux": {
+      "spi1.1": "can2",
+      "spi4.0": "can3",
+      "spi4.1": "can4"
+    },
+    "register_read_requests": {
+      "spi1.1": 17980,
+      "spi4.0": 8992,
+      "spi4.1": 8992
+    },
+    "register_reply_counts": {
+      "spi1.1/1/28697": 1499,
+      "spi1.1/1/28699": 1499,
+      "spi1.1/2/28697": 1498,
+      "spi1.1/2/28699": 1498,
+      "spi1.1/3/28697": 1498,
+      "spi1.1/3/28699": 1498,
+      "spi1.1/4/28697": 1498,
+      "spi1.1/4/28699": 1498,
+      "spi4.0/1/28697": 1498,
+      "spi4.0/1/28699": 1498,
+      "spi4.0/2/28697": 1498,
+      "spi4.0/2/28699": 1498,
+      "spi4.0/3/28697": 1498,
+      "spi4.0/3/28699": 1498,
+      "spi4.1/1/28697": 1498,
+      "spi4.1/1/28699": 1498,
+      "spi4.1/2/28697": 1498,
+      "spi4.1/2/28699": 1498,
+      "spi4.1/3/28697": 1498,
+      "spi4.1/3/28699": 1498,
+      "spi1.1/5/28697": 1498,
+      "spi1.1/5/28699": 1498,
+      "spi1.1/6/28697": 1498,
+      "spi1.1/6/28699": 1498
+    },
+    "observed_bus_types": {
+      "spi1.1/17": 35956,
+      "spi4.0/17": 17976,
+      "spi4.1/17": 17976
+    },
+    "socket_errors": {},
+    "fatal": null
+  },
+  "imu_stats": {
+    "samples": 2998,
+    "repeats": 0,
+    "invalid_frames": 0,
+    "crc_errors": 0,
+    "clock_resets": 0,
+    "ownership_checks": 25,
+    "max_owner_scan_ms": 220.1310039999953,
+    "rx_reanchors": 1,
+    "last_error": "",
+    "mount": "sensor axes assumed base_link",
+    "source": "exclusive_readonly_hi91",
+    "device": "/dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_ea03b35b2e7df111b0de027b9507fdd7-if00-port0"
+  }
+}

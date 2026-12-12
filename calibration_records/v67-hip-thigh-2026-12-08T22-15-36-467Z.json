@@ -1,0 +1,540 @@
+{
+  "schema": "v67-hip-thigh-reference/v1",
+  "exported_at": "2026-12-08T22:15:36.467Z",
+  "source": "/api/calibration",
+  "register": "mechPos (0x7019)",
+  "raw_unit": "rad",
+  "raw_multi_turn": true,
+  "hardware_zero_written": false,
+  "reference_pose": "Level chassis; thigh and knee flexion axes parallel to the chassis lateral axis; thigh pivot to knee pivot horizontal towards the tail.",
+  "intended_model_reference_rad": {
+    "hip": 0,
+    "thigh": 0
+  },
+  "direction_verified": false,
+  "installation_sign": null,
+  "model_offset_rad": null,
+  "repeatability_verified": false,
+  "stable_window": {
+    "frames": 4,
+    "spanMs": 600,
+    "windowMs": 1350,
+    "rangeRad": 0.015,
+    "skewMs": 120,
+    "ageMs": 450
+  },
+  "legs": {
+    "FR": {
+      "port": "CAN 6",
+      "spi": "spi1.1",
+      "hip_id": 1,
+      "thigh_id": 2,
+      "samples": [
+        {
+          "leg": "FR",
+          "revision": 1,
+          "operator_confirmed": true,
+          "captured_at": "2026-12-08T22:14:34.476Z",
+          "hip": {
+            "port": "CAN 6",
+            "spi": "spi1.1",
+            "motor_id": 1,
+            "joint": "hip",
+            "raw_rad": 0.07645177841186523,
+            "raw_deg": 4.380364239269258,
+            "frame_seq": 376174,
+            "estimated_age_ms_at_capture": 109
+          },
+          "thigh": {
+            "port": "CAN 6",
+            "spi": "spi1.1",
+            "motor_id": 2,
+            "joint": "thigh",
+            "raw_rad": 5.4032745361328125,
+            "raw_deg": 309.5848264709178,
+            "frame_seq": 376175,
+            "estimated_age_ms_at_capture": 109
+          },
+          "frames": [
+            {
+              "hip": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 1,
+                "joint": "hip",
+                "raw_rad": 0.0771942138671875,
+                "raw_deg": 4.422902657420097,
+                "frame_seq": 375778,
+                "estimated_age_ms_at_capture": 901
+              },
+              "thigh": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 2,
+                "joint": "thigh",
+                "raw_rad": 5.403670310974121,
+                "raw_deg": 309.6075026989622,
+                "frame_seq": 375779,
+                "estimated_age_ms_at_capture": 901
+              },
+              "estimated_skew_ms": 0
+            },
+            {
+              "hip": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 1,
+                "joint": "hip",
+                "raw_rad": 0.07645177841186523,
+                "raw_deg": 4.380364239269258,
+                "frame_seq": 375919,
+                "estimated_age_ms_at_capture": 621
+              },
+              "thigh": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 2,
+                "joint": "thigh",
+                "raw_rad": 5.403323650360107,
+                "raw_deg": 309.5876405088558,
+                "frame_seq": 375920,
+                "estimated_age_ms_at_capture": 621
+              },
+              "estimated_skew_ms": 0
+            },
+            {
+              "hip": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 1,
+                "joint": "hip",
+                "raw_rad": 0.07610511779785156,
+                "raw_deg": 4.360502049162861,
+                "frame_seq": 376048,
+                "estimated_age_ms_at_capture": 376
+              },
+              "thigh": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 2,
+                "joint": "thigh",
+                "raw_rad": 5.403224945068359,
+                "raw_deg": 309.58198511222304,
+                "frame_seq": 376049,
+                "estimated_age_ms_at_capture": 376
+              },
+              "estimated_skew_ms": 0
+            },
+            {
+              "hip": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 1,
+                "joint": "hip",
+                "raw_rad": 0.07645177841186523,
+                "raw_deg": 4.380364239269258,
+                "frame_seq": 376174,
+                "estimated_age_ms_at_capture": 109
+              },
+              "thigh": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 2,
+                "joint": "thigh",
+                "raw_rad": 5.4032745361328125,
+                "raw_deg": 309.5848264709178,
+                "frame_seq": 376175,
+                "estimated_age_ms_at_capture": 109
+              },
+              "estimated_skew_ms": 0
+            }
+          ]
+        }
+      ]
+    },
+    "FL": {
+      "port": "CAN 6",
+      "spi": "spi1.1",
+      "hip_id": 4,
+      "thigh_id": 5,
+      "samples": [
+        {
+          "leg": "FL",
+          "revision": 1,
+          "operator_confirmed": true,
+          "captured_at": "2026-12-08T22:14:57.539Z",
+          "hip": {
+            "port": "CAN 6",
+            "spi": "spi1.1",
+            "motor_id": 4,
+            "joint": "hip",
+            "raw_rad": 1.9783406257629395,
+            "raw_deg": 113.3505682954867,
+            "frame_seq": 387784,
+            "estimated_age_ms_at_capture": 168
+          },
+          "thigh": {
+            "port": "CAN 6",
+            "spi": "spi1.1",
+            "motor_id": 5,
+            "joint": "thigh",
+            "raw_rad": -0.32807397842407227,
+            "raw_deg": -18.797254331765373,
+            "frame_seq": 387785,
+            "estimated_age_ms_at_capture": 168
+          },
+          "frames": [
+            {
+              "hip": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 4,
+                "joint": "hip",
+                "raw_rad": 1.9789342880249023,
+                "raw_deg": 113.38458263755335,
+                "frame_seq": 387400,
+                "estimated_age_ms_at_capture": 929
+              },
+              "thigh": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 5,
+                "joint": "thigh",
+                "raw_rad": -0.3356943130493164,
+                "raw_deg": -19.233867344269267,
+                "frame_seq": 387401,
+                "estimated_age_ms_at_capture": 929
+              },
+              "estimated_skew_ms": 0
+            },
+            {
+              "hip": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 4,
+                "joint": "hip",
+                "raw_rad": 1.9784393310546875,
+                "raw_deg": 113.35622369211946,
+                "frame_seq": 387514,
+                "estimated_age_ms_at_capture": 700
+              },
+              "thigh": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 5,
+                "joint": "thigh",
+                "raw_rad": -0.3287172317504883,
+                "raw_deg": -18.83411003252676,
+                "frame_seq": 387515,
+                "estimated_age_ms_at_capture": 700
+              },
+              "estimated_skew_ms": 0
+            },
+            {
+              "hip": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 4,
+                "joint": "hip",
+                "raw_rad": 1.978736400604248,
+                "raw_deg": 113.37324452353113,
+                "frame_seq": 387658,
+                "estimated_age_ms_at_capture": 423
+              },
+              "thigh": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 5,
+                "joint": "thigh",
+                "raw_rad": -0.3277769088745117,
+                "raw_deg": -18.7802335003537,
+                "frame_seq": 387659,
+                "estimated_age_ms_at_capture": 423
+              },
+              "estimated_skew_ms": 0
+            },
+            {
+              "hip": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 4,
+                "joint": "hip",
+                "raw_rad": 1.9783406257629395,
+                "raw_deg": 113.3505682954867,
+                "frame_seq": 387784,
+                "estimated_age_ms_at_capture": 168
+              },
+              "thigh": {
+                "port": "CAN 6",
+                "spi": "spi1.1",
+                "motor_id": 5,
+                "joint": "thigh",
+                "raw_rad": -0.32807397842407227,
+                "raw_deg": -18.797254331765373,
+                "frame_seq": 387785,
+                "estimated_age_ms_at_capture": 168
+              },
+              "estimated_skew_ms": 0
+            }
+          ]
+        }
+      ]
+    },
+    "RR": {
+      "port": "CAN 2",
+      "spi": "spi4.0",
+      "hip_id": 1,
+      "thigh_id": 2,
+      "samples": [
+        {
+          "leg": "RR",
+          "revision": 1,
+          "operator_confirmed": true,
+          "captured_at": "2026-12-08T22:15:14.355Z",
+          "hip": {
+            "port": "CAN 2",
+            "spi": "spi4.0",
+            "motor_id": 1,
+            "joint": "hip",
+            "raw_rad": 2.599998712539673,
+            "raw_deg": 148.968952967971,
+            "frame_seq": 396325,
+            "estimated_age_ms_at_capture": 64
+          },
+          "thigh": {
+            "port": "CAN 2",
+            "spi": "spi4.0",
+            "motor_id": 2,
+            "joint": "thigh",
+            "raw_rad": 5.503675937652588,
+            "raw_deg": 315.3374030351993,
+            "frame_seq": 396326,
+            "estimated_age_ms_at_capture": 64
+          },
+          "frames": [
+            {
+              "hip": {
+                "port": "CAN 2",
+                "spi": "spi4.0",
+                "motor_id": 1,
+                "joint": "hip",
+                "raw_rad": 2.599998712539673,
+                "raw_deg": 148.968952967971,
+                "frame_seq": 395935,
+                "estimated_age_ms_at_capture": 857
+              },
+              "thigh": {
+                "port": "CAN 2",
+                "spi": "spi4.0",
+                "motor_id": 2,
+                "joint": "thigh",
+                "raw_rad": 5.503725051879883,
+                "raw_deg": 315.34021707313735,
+                "frame_seq": 395936,
+                "estimated_age_ms_at_capture": 857
+              },
+              "estimated_skew_ms": 0
+            },
+            {
+              "hip": {
+                "port": "CAN 2",
+                "spi": "spi4.0",
+                "motor_id": 1,
+                "joint": "hip",
+                "raw_rad": 2.600147008895874,
+                "raw_deg": 148.9774497232985,
+                "frame_seq": 396067,
+                "estimated_age_ms_at_capture": 593
+              },
+              "thigh": {
+                "port": "CAN 2",
+                "spi": "spi4.0",
+                "motor_id": 2,
+                "joint": "thigh",
+                "raw_rad": 5.503774642944336,
+                "raw_deg": 315.34305843183205,
+                "frame_seq": 396068,
+                "estimated_age_ms_at_capture": 589
+              },
+              "estimated_skew_ms": 4
+            },
+            {
+              "hip": {
+                "port": "CAN 2",
+                "spi": "spi4.0",
+                "motor_id": 1,
+                "joint": "hip",
+                "raw_rad": 2.6002955436706543,
+                "raw_deg": 148.98596013900433,
+                "frame_seq": 396250,
+                "estimated_age_ms_at_capture": 334
+              },
+              "thigh": {
+                "port": "CAN 2",
+                "spi": "spi4.0",
+                "motor_id": 2,
+                "joint": "thigh",
+                "raw_rad": 5.503626346588135,
+                "raw_deg": 315.33456167650456,
+                "frame_seq": 396251,
+                "estimated_age_ms_at_capture": 334
+              },
+              "estimated_skew_ms": 0
+            },
+            {
+              "hip": {
+                "port": "CAN 2",
+                "spi": "spi4.0",
+                "motor_id": 1,
+                "joint": "hip",
+                "raw_rad": 2.599998712539673,
+                "raw_deg": 148.968952967971,
+                "frame_seq": 396325,
+                "estimated_age_ms_at_capture": 64
+              },
+              "thigh": {
+                "port": "CAN 2",
+                "spi": "spi4.0",
+                "motor_id": 2,
+                "joint": "thigh",
+                "raw_rad": 5.503675937652588,
+                "raw_deg": 315.3374030351993,
+                "frame_seq": 396326,
+                "estimated_age_ms_at_capture": 64
+              },
+              "estimated_skew_ms": 0
+            }
+          ]
+        }
+      ]
+    },
+    "RL": {
+      "port": "CAN 3",
+      "spi": "spi4.1",
+      "hip_id": 1,
+      "thigh_id": 2,
+      "samples": [
+        {
+          "leg": "RL",
+          "revision": 1,
+          "operator_confirmed": true,
+          "captured_at": "2026-12-08T22:15:33.050Z",
+          "hip": {
+            "port": "CAN 3",
+            "spi": "spi4.1",
+            "motor_id": 1,
+            "joint": "hip",
+            "raw_rad": -0.3085775375366211,
+            "raw_deg": -17.680190553388126,
+            "frame_seq": 405763,
+            "estimated_age_ms_at_capture": 93
+          },
+          "thigh": {
+            "port": "CAN 3",
+            "spi": "spi4.1",
+            "motor_id": 2,
+            "joint": "thigh",
+            "raw_rad": 0.19600313901901245,
+            "raw_deg": 11.23015263710536,
+            "frame_seq": 405764,
+            "estimated_age_ms_at_capture": 93
+          },
+          "frames": [
+            {
+              "hip": {
+                "port": "CAN 3",
+                "spi": "spi4.1",
+                "motor_id": 1,
+                "joint": "hip",
+                "raw_rad": -0.3081817626953125,
+                "raw_deg": -17.657514325343683,
+                "frame_seq": 405382,
+                "estimated_age_ms_at_capture": 868
+              },
+              "thigh": {
+                "port": "CAN 3",
+                "spi": "spi4.1",
+                "motor_id": 2,
+                "joint": "thigh",
+                "raw_rad": 0.2027328759431839,
+                "raw_deg": 11.615738160093736,
+                "frame_seq": 405383,
+                "estimated_age_ms_at_capture": 868
+              },
+              "estimated_skew_ms": 0
+            },
+            {
+              "hip": {
+                "port": "CAN 3",
+                "spi": "spi4.1",
+                "motor_id": 1,
+                "joint": "hip",
+                "raw_rad": -0.30808258056640625,
+                "raw_deg": -17.651831607954232,
+                "frame_seq": 405520,
+                "estimated_age_ms_at_capture": 586
+              },
+              "thigh": {
+                "port": "CAN 3",
+                "spi": "spi4.1",
+                "motor_id": 2,
+                "joint": "thigh",
+                "raw_rad": 0.20184217393398285,
+                "raw_deg": 11.564704694162693,
+                "frame_seq": 405521,
+                "estimated_age_ms_at_capture": 586
+              },
+              "estimated_skew_ms": 0
+            },
+            {
+              "hip": {
+                "port": "CAN 3",
+                "spi": "spi4.1",
+                "motor_id": 1,
+                "joint": "hip",
+                "raw_rad": -0.3079838752746582,
+                "raw_deg": -17.646176211321464,
+                "frame_seq": 405640,
+                "estimated_age_ms_at_capture": 343
+              },
+              "thigh": {
+                "port": "CAN 3",
+                "spi": "spi4.1",
+                "motor_id": 2,
+                "joint": "thigh",
+                "raw_rad": 0.20011024177074432,
+                "raw_deg": 11.465472290806163,
+                "frame_seq": 405641,
+                "estimated_age_ms_at_capture": 343
+              },
+              "estimated_skew_ms": 0
+            },
+            {
+              "hip": {
+                "port": "CAN 3",
+                "spi": "spi4.1",
+                "motor_id": 1,
+                "joint": "hip",
+                "raw_rad": -0.3085775375366211,
+                "raw_deg": -17.680190553388126,
+                "frame_seq": 405763,
+                "estimated_age_ms_at_capture": 93
+              },
+              "thigh": {
+                "port": "CAN 3",
+                "spi": "spi4.1",
+                "motor_id": 2,
+                "joint": "thigh",
+                "raw_rad": 0.19600313901901245,
+                "raw_deg": 11.23015263710536,
+                "frame_seq": 405764,
+                "estimated_age_ms_at_capture": 93
+              },
+              "estimated_skew_ms": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

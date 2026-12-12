@@ -1,0 +1,28 @@
+{
+  "url": "http://192.168.1.131:8092/api/calibration",
+  "start_utc": "2026-12-08T22:54:45.763+00:00",
+  "requested_hz": 20,
+  "max_duration_s": 1800,
+  "raw_log": "capture.jsonl",
+  "status": "stopped",
+  "selected_binding": [
+    "RL",
+    "calf",
+    "spi4.1",
+    "CAN 3",
+    3
+  ],
+  "first_selected_online_utc": "2026-12-08T22:54:45.814+00:00",
+  "any_sequence_change": 1,
+  "last_error": null,
+  "snapshots": 800,
+  "read_failures": 0,
+  "updated_utc": "2026-12-08T22:55:32.036+00:00",
+  "elapsed_s": 46.26,
+  "observed_raw_span_deg": {
+    "RL-calf": 77.11
+  },
+  "fresh_now": 0,
+  "end_utc": "2026-12-08T22:55:32.036+00:00",
+  "stop_reason": "operator_stop"
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "v67-rl-calf-retest/v1",
+  "binding": {
+    "leg": "RL",
+    "port": "CAN 3",
+    "spi": "spi4.1",
+    "id": 3,
+    "joint": "calf"
+  },
+  "input_file": "capture.jsonl",
+  "input_sha256": "695c5a60eaa470b3426dd39e77f56f55b3854743b2539ad714961bdd56fd95a2",
+  "urdf_sha256": "8469f0ae0c90c4cbfe485fa408caf25d0766539aa452b6d6587528f10898c7a9",
+  "reference_sha256": "1080914b701a34e316528b582a501b6f069b7884ab9adf15c7eeccfc3b0593fb",
+  "rigid_fold_sha256": "b7928547ce550aa6ebfecc3568baafc6ccaeff0daccd3375569c5e62a24dca8b",
+  "model_contract_sha256": "47b2dc3dc96c06ec6f2c382bf286d8d205d59ed4d297471686dacf1554576273",
+  "input_source": "archived_run_inputs",
+  "first_utc": "2026-12-08T22:54:45.814+00:00",
+  "last_utc": "2026-12-08T22:55:31.988+00:00",
+  "snapshot_counts": {
+    "snapshots": 800
+  },
+  "quality_counts": {
+    "frames": 328,
+    "duplicates": 14,
+    "expired": 1,
+    "no_new_data": 457
+  },
+  "raw_deg_all_accepted_frames": {
+    "min": 346.52153327586296,
+    "min_at": {
+      "utc": "2026-12-08T22:55:04.626+00:00",
+      "frame_seq": 758743,
+      "age_ms": 73.0
+    },
+    "max": 423.6327844014195,
+    "max_at": {
+      "utc": "2026-12-08T22:54:50.519+00:00",
+      "frame_seq": 751627,
+      "age_ms": 25.0
+    }
+  },
+  "best_contiguous_segment": 1,
+  "urdf_joint": "rl_calf_joint",
+  "urdf_deg": [
+    -120.32113697747289,
+    -22.918311805232932
+  ],
+  "urdf_width_deg": 97.40282517223996,
+  "folded_reference_raw_deg": 338.8750408773853,
+  "folded_cad_knee_deg": 0.13555857916772335,
+  "ratio": 2.0,
+  "assumed_sign": -1,
+  "installation_sign_verified": false,
+  "unchanged_turn_reference_verified": false,
+  "coverage": {
+    "first_new_frame_seen_utc": "2026-12-08T22:54:45.814+00:00",
+    "last_new_frame_seen_utc": "2026-12-08T22:55:04.626+00:00",
+    "no_new_frame_before_stop_s": 27.41000008583069,
+    "cutoff_utc": "2026-12-08T22:55:32.036+00:00",
+    "cutoff_is_stop": true,
+    "full_travel_verified": false
+  },
+  "segments": [
+    {
+      "segment": 1,
+      "first_utc": "2026-12-08T22:54:45.814+00:00",
+      "last_utc": "2026-12-08T22:55:04.626+00:00",
+      "fresh_frames": 328,
+      "raw_min_deg": 346.52153327586296,
+      "raw_max_deg": 423.6327844014195,
+      "raw_min_at": {
+        "utc": "2026-12-08T22:55:04.626+00:00",
+        "frame_seq": 758743,
+        "age_ms": 73.0
+      },
+      "raw_max_at": {
+        "utc": "2026-12-08T22:54:50.519+00:00",
+        "frame_seq": 751627,
+        "age_ms": 25.0
+      },
+      "joint_span_deg": 38.55562556277826,
+      "width_usable": true,
+      "width_minus_urdf_deg": -58.8471996094617,
+      "reference_turn_ambiguous": false,
+      "gap_from_previous_s": null,
+      "sign_hypotheses": {
+        "-1": {
+          "sign": -1,
+          "min_deg": -42.24331318284938,
+          "max_deg": -3.687687620071115,
+          "span_deg": 38.55562556277826,
+          "below_limit_deg": 0,
+          "above_limit_deg": 19.230624185161815,
+          "geometry_branch_valid": true,
+          "provisional_endpoints_usable": true
+        },
+        "1": {
+          "sign": 1,
+          "min_deg": 3.958804778406561,
+          "max_deg": 42.51443034118482,
+          "span_deg": 38.55562556277826,
+          "below_limit_deg": 0,
+          "above_limit_deg": 65.43274214641775,
+          "geometry_branch_valid": false,
+          "provisional_endpoints_usable": false
+        }
+      }
+    }
+  ],
+  "interpretation": "连续片段的角差除以外传动比即可与 URDF 跨度比较。绝对模型端点还假设方向、CAD 贴合角和旧多圈参考有效。掉线、疑似计圈重置时不跨段拼接行程。跨过 360° 但连续的新数值按多圈实数保留，不对读数自动加减整圈。手摆不能确认机械止挡或控制限位。"
+}

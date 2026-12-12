@@ -1,0 +1,165 @@
+{
+  "purpose": "Single operator-confirmed folded calf motor references; measurement record only.",
+  "motor_parameter": "RS02 mechPos (0x7019)",
+  "source_export": "v67-folded-calf-2026-12-08T22-08-05-707Z.json",
+  "source_exported_at": "2026-12-08T22:08:05.707Z",
+  "source_sha256": "acdf9ae8ffb6f6aa0660237481b46a0d4e68302c952714536a973f0ca779884b",
+  "records_per_leg": 1,
+  "repeatability_assessed": false,
+  "hardware_zero_written": false,
+  "controller_config_applied": false,
+  "legs": [
+    {
+      "leg": "FR",
+      "physical_can": 6,
+      "spi": "spi1.1",
+      "motor_id": 3,
+      "joint": "calf",
+      "source_group": 1,
+      "sample_count": 1,
+      "folded_raw_rad": 5.798857688903809,
+      "folded_raw_deg": 332.2500715711748,
+      "repeat_range_rad": null,
+      "model_knee_rad": null,
+      "installation_sign": null,
+      "zero_offset_rad": null,
+      "source_record": {
+        "capture": 1,
+        "operator_confirmed": true,
+        "recorded_at": "2026-12-08T22:07:09.235Z",
+        "raw_rad": 5.798857688903809,
+        "raw_deg": 332.2500715711748,
+        "sample_min_rad": 5.798746585845947,
+        "sample_max_rad": 5.798943042755127,
+        "frame_seq": [
+          151104,
+          151230,
+          151362,
+          151488
+        ],
+        "sample_raw_rad": [
+          5.798746585845947,
+          5.798895359039307,
+          5.7988457679748535,
+          5.798943042755127
+        ],
+        "window_ms": 785,
+        "newest_frame_age_ms": 102
+      }
+    },
+    {
+      "leg": "FL",
+      "physical_can": 6,
+      "spi": "spi1.1",
+      "motor_id": 6,
+      "joint": "calf",
+      "source_group": 1,
+      "sample_count": 1,
+      "folded_raw_rad": 1.9300199151039124,
+      "folded_raw_deg": 110.58199551165163,
+      "repeat_range_rad": null,
+      "model_knee_rad": null,
+      "installation_sign": null,
+      "zero_offset_rad": null,
+      "source_record": {
+        "capture": 1,
+        "operator_confirmed": true,
+        "recorded_at": "2026-12-08T22:07:30.987Z",
+        "raw_rad": 1.9300199151039124,
+        "raw_deg": 110.58199551165163,
+        "sample_min_rad": 1.9299951791763306,
+        "sample_max_rad": 1.9300446510314941,
+        "frame_seq": [
+          162000,
+          162132,
+          162249,
+          162387
+        ],
+        "sample_raw_rad": [
+          1.9299951791763306,
+          1.9299951791763306,
+          1.9300446510314941,
+          1.9300446510314941
+        ],
+        "window_ms": 768,
+        "newest_frame_age_ms": 283
+      }
+    },
+    {
+      "leg": "RR",
+      "physical_can": 2,
+      "spi": "spi4.0",
+      "motor_id": 3,
+      "joint": "calf",
+      "source_group": 1,
+      "sample_count": 1,
+      "folded_raw_rad": 2.2315956354141235,
+      "folded_raw_deg": 127.86101148904447,
+      "repeat_range_rad": null,
+      "model_knee_rad": null,
+      "installation_sign": null,
+      "zero_offset_rad": null,
+      "source_record": {
+        "capture": 1,
+        "operator_confirmed": true,
+        "recorded_at": "2026-12-08T22:07:40.363Z",
+        "raw_rad": 2.2315956354141235,
+        "raw_deg": 127.86101148904447,
+        "sample_min_rad": 2.23154616355896,
+        "sample_max_rad": 2.231645107269287,
+        "frame_seq": [
+          166782,
+          166911,
+          167040,
+          167175
+        ],
+        "sample_raw_rad": [
+          2.23154616355896,
+          2.231645107269287,
+          2.231645107269287,
+          2.23154616355896
+        ],
+        "window_ms": 766,
+        "newest_frame_age_ms": 167
+      }
+    },
+    {
+      "leg": "RL",
+      "physical_can": 3,
+      "spi": "spi4.1",
+      "motor_id": 3,
+      "joint": "calf",
+      "source_group": 1,
+      "sample_count": 1,
+      "folded_raw_rad": 5.914485216140747,
+      "folded_raw_deg": 338.8750408773853,
+      "repeat_range_rad": null,
+      "model_knee_rad": null,
+      "installation_sign": null,
+      "zero_offset_rad": null,
+      "source_record": {
+        "capture": 1,
+        "operator_confirmed": true,
+        "recorded_at": "2026-12-08T22:07:48.042Z",
+        "raw_rad": 5.914485216140747,
+        "raw_deg": 338.8750408773853,
+        "sample_min_rad": 5.914336681365967,
+        "sample_max_rad": 5.914682865142822,
+        "frame_seq": [
+          170670,
+          170790,
+          170940,
+          171072
+        ],
+        "sample_raw_rad": [
+          5.914336681365967,
+          5.91438627243042,
+          5.914535045623779,
+          5.914682865142822
+        ],
+        "window_ms": 799,
+        "newest_frame_age_ms": 119
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "source_sha256": "695c5a60eaa470b3426dd39e77f56f55b3854743b2539ad714961bdd56fd95a2",
+  "snapshots": 800,
+  "verified_single_motor": true,
+  "unique_fresh_frames": 328,
+  "first_unique_frame_read_utc": "2026-12-08T22:54:45.814+00:00",
+  "last_unique_frame_read_utc": "2026-12-08T22:55:04.626+00:00",
+  "last_unique_frame_elapsed_s": 18.859,
+  "recording_duration_s": 46.26,
+  "tail_without_new_frames_s": 27.401,
+  "hardware_control_commands_sent": 0
+}

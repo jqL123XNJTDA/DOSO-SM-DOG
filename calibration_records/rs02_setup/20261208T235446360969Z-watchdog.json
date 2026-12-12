@@ -1,0 +1,132 @@
+{
+  "stage": "watchdog",
+  "rows": [
+    {
+      "spi": "spi1.1",
+      "id": 1,
+      "periodic": 60,
+      "max_gap_ms": 20.4,
+      "status_age_ms": 3.0,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi1.1",
+      "id": 2,
+      "periodic": 60,
+      "max_gap_ms": 25.3,
+      "status_age_ms": 9.0,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi1.1",
+      "id": 3,
+      "periodic": 60,
+      "max_gap_ms": 20.4,
+      "status_age_ms": 3.0,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi1.1",
+      "id": 4,
+      "periodic": 60,
+      "max_gap_ms": 20.4,
+      "status_age_ms": 3.0,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi1.1",
+      "id": 5,
+      "periodic": 60,
+      "max_gap_ms": 24.6,
+      "status_age_ms": 8.1,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi1.1",
+      "id": 6,
+      "periodic": 60,
+      "max_gap_ms": 23.9,
+      "status_age_ms": 3.0,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi4.0",
+      "id": 1,
+      "periodic": 62,
+      "max_gap_ms": 31.7,
+      "status_age_ms": 3.3,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi4.0",
+      "id": 2,
+      "periodic": 62,
+      "max_gap_ms": 27.6,
+      "status_age_ms": 3.3,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi4.0",
+      "id": 3,
+      "periodic": 62,
+      "max_gap_ms": 25.2,
+      "status_age_ms": 3.3,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi4.1",
+      "id": 1,
+      "periodic": 63,
+      "max_gap_ms": 31.8,
+      "status_age_ms": 1.6,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi4.1",
+      "id": 2,
+      "periodic": 62,
+      "max_gap_ms": 27.0,
+      "status_age_ms": 3.0,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi4.1",
+      "id": 3,
+      "periodic": 62,
+      "max_gap_ms": 29.0,
+      "status_age_ms": 3.0,
+      "reset": true,
+      "timeout_ticks": 2000
+    }
+  ],
+  "tx": {
+    "read": 24,
+    "watchdog": 12
+  },
+  "wire_types": {
+    "17": 8088,
+    "24": 4228,
+    "2": 66,
+    "4": 54
+  },
+  "report_addresses": {
+    "(24, 253)": 4228,
+    "(2, 253)": 66
+  },
+  "existing_stop_commands": 54,
+  "utc": "2026-12-08T23:54:46.360969+00:00",
+  "exit_code": 0,
+  "script_sha256": "4aa878aeddbd35bcf855f69c385c3e2219264101ed61b6d7c37d52d4b58a94aa",
+  "stderr": ""
+}

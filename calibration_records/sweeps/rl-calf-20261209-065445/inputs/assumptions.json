@@ -1,0 +1,22 @@
+{
+  "scope": "RL-calf CAN 3 spi4.1 ID 3 only",
+  "physical_sweep_confirmed": false,
+  "assumed_signs": {
+    "hip": 1,
+    "thigh": 1,
+    "calf": -1
+  },
+  "ratio": {
+    "hip": 1,
+    "thigh": 1,
+    "calf": 2
+  },
+  "input_sha256": {
+    "rigid_fold.json": "b7928547ce550aa6ebfecc3568baafc6ccaeff0daccd3375569c5e62a24dca8b",
+    "smalldog_v67.urdf": "8469f0ae0c90c4cbfe485fa408caf25d0766539aa452b6d6587528f10898c7a9",
+    "joint_references.json": "1080914b701a34e316528b582a501b6f069b7884ab9adf15c7eeccfc3b0593fb",
+    "model_contract.json": "47b2dc3dc96c06ec6f2c382bf286d8d205d59ed4d297471686dacf1554576273"
+  },
+  "source": "GET /api/calibration, passive; only RL-calf persisted",
+  "motor_control_commands_sent": 0
+}

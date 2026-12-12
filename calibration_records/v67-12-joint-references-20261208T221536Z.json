@@ -1,0 +1,182 @@
+{
+  "schema": "v67-manual-joint-observations/v1",
+  "use": "Offline measurement record only. Each leg was placed separately. The folded-calf reference was captured separately from hip and thigh, so it is not a single measured robot pose.",
+  "register": "mechPos (0x7019)",
+  "motor_model": "RobStride 02",
+  "sources": {
+    "hip_thigh": {
+      "file": "v67-hip-thigh-2026-12-08T22-15-36-467Z.json",
+      "sha256": "fef7c75bfbc610b8b6a19551fdde0a627e6e51b8f7dd63678583c777656e6c5b",
+      "exported_at": "2026-12-08T22:15:36.467Z"
+    },
+    "calf": {
+      "file": "v67-folded-calf-single-20261208T220805Z.json",
+      "sha256": "7cd6b2b637d0d7b8b03ceaf2890bcbf16ada6bdc8cfdc0f2588c1623d84aedac",
+      "original_export": "v67-folded-calf-2026-12-08T22-08-05-707Z.json",
+      "original_export_sha256": "acdf9ae8ffb6f6aa0660237481b46a0d4e68302c952714536a973f0ca779884b"
+    }
+  },
+  "operator_placements_per_reference": 1,
+  "repeatability_verified": false,
+  "installation_directions_verified": false,
+  "hardware_zero_written": false,
+  "controller_config_applied": false,
+  "legs": {
+    "FR": {
+      "physical_can": 6,
+      "spi": "spi1.1",
+      "joints": {
+        "hip": {
+          "motor_id": 1,
+          "raw_rad": 0.07645177841186523,
+          "raw_deg": 4.380364239269258,
+          "recorded_at": "2026-12-08T22:14:34.476Z",
+          "reference": "hip_and_thigh_manual_alignment",
+          "intended_model_angle_rad": 0,
+          "installation_sign": null,
+          "four_frame_range_deg": 0.06240060825723649,
+          "latest_frame_age_ms": 109,
+          "max_pair_skew_ms": 0
+        },
+        "thigh": {
+          "motor_id": 2,
+          "raw_rad": 5.4032745361328125,
+          "raw_deg": 309.5848264709178,
+          "recorded_at": "2026-12-08T22:14:34.476Z",
+          "reference": "hip_and_thigh_manual_alignment",
+          "intended_model_angle_rad": 0,
+          "installation_sign": null,
+          "four_frame_range_deg": 0.02551758673916764,
+          "latest_frame_age_ms": 109,
+          "max_pair_skew_ms": 0
+        },
+        "calf": {
+          "motor_id": 3,
+          "raw_rad": 5.798857688903809,
+          "raw_deg": 332.2500715711748,
+          "recorded_at": "2026-12-08T22:07:09.235Z",
+          "reference": "calf_lightly_folded_against_thigh",
+          "intended_model_angle_rad": null,
+          "installation_sign": null
+        }
+      }
+    },
+    "FL": {
+      "physical_can": 6,
+      "spi": "spi1.1",
+      "joints": {
+        "hip": {
+          "motor_id": 4,
+          "raw_rad": 1.9783406257629395,
+          "raw_deg": 113.3505682954867,
+          "recorded_at": "2026-12-08T22:14:57.539Z",
+          "reference": "hip_and_thigh_manual_alignment",
+          "intended_model_angle_rad": 0,
+          "installation_sign": null,
+          "four_frame_range_deg": 0.0340143420666635,
+          "latest_frame_age_ms": 168,
+          "max_pair_skew_ms": 0
+        },
+        "thigh": {
+          "motor_id": 5,
+          "raw_rad": -0.32807397842407227,
+          "raw_deg": -18.797254331765373,
+          "recorded_at": "2026-12-08T22:14:57.539Z",
+          "reference": "hip_and_thigh_manual_alignment",
+          "intended_model_angle_rad": 0,
+          "installation_sign": null,
+          "four_frame_range_deg": 0.4536338439155669,
+          "latest_frame_age_ms": 168,
+          "max_pair_skew_ms": 0
+        },
+        "calf": {
+          "motor_id": 6,
+          "raw_rad": 1.9300199151039124,
+          "raw_deg": 110.58199551165163,
+          "recorded_at": "2026-12-08T22:07:30.987Z",
+          "reference": "calf_lightly_folded_against_thigh",
+          "intended_model_angle_rad": null,
+          "installation_sign": null
+        }
+      }
+    },
+    "RR": {
+      "physical_can": 2,
+      "spi": "spi4.0",
+      "joints": {
+        "hip": {
+          "motor_id": 1,
+          "raw_rad": 2.599998712539673,
+          "raw_deg": 148.968952967971,
+          "recorded_at": "2026-12-08T22:15:14.355Z",
+          "reference": "hip_and_thigh_manual_alignment",
+          "intended_model_angle_rad": 0,
+          "installation_sign": null,
+          "four_frame_range_deg": 0.01700717103333175,
+          "latest_frame_age_ms": 64,
+          "max_pair_skew_ms": 4
+        },
+        "thigh": {
+          "motor_id": 2,
+          "raw_rad": 5.503675937652588,
+          "raw_deg": 315.3374030351993,
+          "recorded_at": "2026-12-08T22:15:14.355Z",
+          "reference": "hip_and_thigh_manual_alignment",
+          "intended_model_angle_rad": 0,
+          "installation_sign": null,
+          "four_frame_range_deg": 0.008496755327495862,
+          "latest_frame_age_ms": 64,
+          "max_pair_skew_ms": 4
+        },
+        "calf": {
+          "motor_id": 3,
+          "raw_rad": 2.2315956354141235,
+          "raw_deg": 127.86101148904447,
+          "recorded_at": "2026-12-08T22:07:40.363Z",
+          "reference": "calf_lightly_folded_against_thigh",
+          "intended_model_angle_rad": null,
+          "installation_sign": null
+        }
+      }
+    },
+    "RL": {
+      "physical_can": 3,
+      "spi": "spi4.1",
+      "joints": {
+        "hip": {
+          "motor_id": 1,
+          "raw_rad": -0.3085775375366211,
+          "raw_deg": -17.680190553388126,
+          "recorded_at": "2026-12-08T22:15:33.050Z",
+          "reference": "hip_and_thigh_manual_alignment",
+          "intended_model_angle_rad": 0,
+          "installation_sign": null,
+          "four_frame_range_deg": 0.0340143420666635,
+          "latest_frame_age_ms": 93,
+          "max_pair_skew_ms": 0
+        },
+        "thigh": {
+          "motor_id": 2,
+          "raw_rad": 0.19600313901901245,
+          "raw_deg": 11.23015263710536,
+          "recorded_at": "2026-12-08T22:15:33.050Z",
+          "reference": "hip_and_thigh_manual_alignment",
+          "intended_model_angle_rad": 0,
+          "installation_sign": null,
+          "four_frame_range_deg": 0.38558552298837606,
+          "latest_frame_age_ms": 93,
+          "max_pair_skew_ms": 0
+        },
+        "calf": {
+          "motor_id": 3,
+          "raw_rad": 5.914485216140747,
+          "raw_deg": 338.8750408773853,
+          "recorded_at": "2026-12-08T22:07:48.042Z",
+          "reference": "calf_lightly_folded_against_thigh",
+          "intended_model_angle_rad": null,
+          "installation_sign": null
+        }
+      }
+    }
+  }
+}

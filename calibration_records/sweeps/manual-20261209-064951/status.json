@@ -1,0 +1,32 @@
+{
+  "url": "http://192.168.1.131:8092/api/calibration",
+  "start_utc": "2026-12-08T22:49:51.844+00:00",
+  "requested_hz": 15,
+  "max_duration_s": 1800,
+  "raw_log": "capture.jsonl",
+  "status": "stopped",
+  "first_all_12_utc": "2026-12-08T22:49:51.855+00:00",
+  "any_sequence_change": 12,
+  "last_error": null,
+  "snapshots": 1719,
+  "read_failures": 0,
+  "updated_utc": "2026-12-08T22:51:59.378+00:00",
+  "elapsed_s": 127.53,
+  "observed_raw_span_deg": {
+    "FL-hip": 164.76,
+    "FL-thigh": 103.37,
+    "FL-calf": 167.4,
+    "FR-hip": 158.21,
+    "FR-thigh": 191.42,
+    "FR-calf": 203.1,
+    "RR-hip": 165.57,
+    "RR-thigh": 155.39,
+    "RR-calf": 200.06,
+    "RL-hip": 450.27,
+    "RL-thigh": 46.98,
+    "RL-calf": 0.46
+  },
+  "fresh_now": 12,
+  "end_utc": "2026-12-08T22:51:59.378+00:00",
+  "stop_reason": "operator_stop"
+}

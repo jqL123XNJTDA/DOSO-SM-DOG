@@ -1,0 +1,1078 @@
+{
+  "schema": "v67-manual-sweep-analysis/v1",
+  "input": "calibration_records\\sweeps\\manual-20261209-064951\\capture.jsonl",
+  "input_sha256": "314eeebc62ad0ad00f754c6f6144dc8125eb128c5169c637bc3544fd25096d09",
+  "urdf_sha256": "8469f0ae0c90c4cbfe485fa408caf25d0766539aa452b6d6587528f10898c7a9",
+  "reference_sha256": "1080914b701a34e316528b582a501b6f069b7884ab9adf15c7eeccfc3b0593fb",
+  "rigid_fold_sha256": "b7928547ce550aa6ebfecc3568baafc6ccaeff0daccd3375569c5e62a24dca8b",
+  "model_contract_sha256": "47b2dc3dc96c06ec6f2c382bf286d8d205d59ed4d297471686dacf1554576273",
+  "input_source": "archived_run_inputs",
+  "counts": {
+    "snapshots": 1380
+  },
+  "first_snapshot_utc": "2026-12-08T22:49:51.855+00:00",
+  "last_snapshot_utc": "2026-12-08T22:51:34.155+00:00",
+  "start_filter_utc": null,
+  "end_filter_utc": null,
+  "installation_signs_verified": false,
+  "full_joint_travel_verified": false,
+  "urdf_modified": false,
+  "method": "原始极值仅取同一物理接线、新鲜、不同序号的 mechPos 帧。每个关节用自己的时序。模型角 = 模型参考角 + 方向 × (原始角 − 编码器参考角) / 外传动比。髋/大腿的模型参考角为 0，小腿采用忽略软包的 CAD 贴合参考。",
+  "limitations": "正方向按最近提供的显示值推定。超限是复核候选，并非必改限位；静态数据或一次手摆不能证明机械止挡、安全运动范围或训练范围。采样间隔可漏记瞬时极值，原始多圈读数不自动展开或回卷。",
+  "joints": [
+    {
+      "leg": "FR",
+      "joint": "hip",
+      "urdf_joint": "fr_hip_joint",
+      "port": "CAN 6",
+      "spi": "spi1.1",
+      "id": 1,
+      "ref_rad": 0.07645177841186523,
+      "anchor_rad": 0,
+      "opening_deg": null,
+      "sign": 1,
+      "ratio": 1.0,
+      "urdf_min_deg": -60.160568488736445,
+      "urdf_max_deg": 60.160568488736445,
+      "fresh_frames": 1375,
+      "quality_counts": {
+        "frames": 1375,
+        "duplicates": 5
+      },
+      "segment_count": 1,
+      "segments_raw_deg": [
+        {
+          "first_utc": "2026-12-08T22:49:51.855+00:00",
+          "last_utc": "2026-12-08T22:51:34.155+00:00",
+          "n": 1375,
+          "min": -97.55291448113748,
+          "min_at": {
+            "utc": "2026-12-08T22:50:09.675+00:00",
+            "frame_seq": 617482,
+            "age_ms": 36.0
+          },
+          "max": 60.65871877358648,
+          "max_at": {
+            "utc": "2026-12-08T22:51:04.479+00:00",
+            "frame_seq": 641503,
+            "age_ms": 87.0
+          }
+        }
+      ],
+      "raw_deg": {
+        "min": -97.55291448113748,
+        "min_at": {
+          "utc": "2026-12-08T22:50:09.675+00:00",
+          "frame_seq": 617482,
+          "age_ms": 36.0
+        },
+        "max": 60.65871877358648,
+        "max_at": {
+          "utc": "2026-12-08T22:51:04.479+00:00",
+          "frame_seq": 641503,
+          "age_ms": 87.0
+        }
+      },
+      "assumed_model": {
+        "sign": 1,
+        "min_deg": -101.93327872040673,
+        "max_deg": 56.278354534317224,
+        "span_deg": 158.21163325472395,
+        "below_limit_deg": 41.77271023167029,
+        "above_limit_deg": 0,
+        "geometry_branch_valid": true
+      },
+      "observed_joint_span_deg": 158.21163325472395,
+      "urdf_span_deg": 120.32113697747289,
+      "span_minus_urdf_deg": 37.89049627725106,
+      "largest_contiguous_joint_span_deg": 158.21163325472395,
+      "continuous_width_exceeds_urdf": true,
+      "evidence_class": "continuous_width_exceeds_urdf",
+      "opposite_sign_model": {
+        "sign": -1,
+        "min_deg": -56.278354534317224,
+        "max_deg": 101.93327872040673,
+        "span_deg": 158.21163325472395,
+        "below_limit_deg": 0,
+        "above_limit_deg": 41.77271023167029,
+        "geometry_branch_valid": true
+      },
+      "eligible_for_provisional_comparison": true,
+      "sides_for_review": [
+        "下限"
+      ],
+      "note": "按所列方向假设，观测超出下限；先复核安装方向和参考；同一连续片段的关节跨度大于 URDF，若传动比与关节映射正确，改正负号或零偏仍容不下两端"
+    },
+    {
+      "leg": "FR",
+      "joint": "thigh",
+      "urdf_joint": "fr_thigh_joint",
+      "port": "CAN 6",
+      "spi": "spi1.1",
+      "id": 2,
+      "ref_rad": 5.4032745361328125,
+      "anchor_rad": 0,
+      "opening_deg": null,
+      "sign": 1,
+      "ratio": 1.0,
+      "urdf_min_deg": -180.00042091829943,
+      "urdf_max_deg": 90.00021045914971,
+      "fresh_frames": 1375,
+      "quality_counts": {
+        "frames": 1375,
+        "duplicates": 5
+      },
+      "segment_count": 1,
+      "segments_raw_deg": [
+        {
+          "first_utc": "2026-12-08T22:49:51.855+00:00",
+          "last_utc": "2026-12-08T22:51:34.155+00:00",
+          "n": 1375,
+          "min": 199.06942871876836,
+          "min_at": {
+            "utc": "2026-12-08T22:50:18.974+00:00",
+            "frame_seq": 622196,
+            "age_ms": 62.0
+          },
+          "max": 390.49237869943744,
+          "max_at": {
+            "utc": "2026-12-08T22:50:15.034+00:00",
+            "frame_seq": 620201,
+            "age_ms": 64.0
+          }
+        }
+      ],
+      "raw_deg": {
+        "min": 199.06942871876836,
+        "min_at": {
+          "utc": "2026-12-08T22:50:18.974+00:00",
+          "frame_seq": 622196,
+          "age_ms": 62.0
+        },
+        "max": 390.49237869943744,
+        "max_at": {
+          "utc": "2026-12-08T22:50:15.034+00:00",
+          "frame_seq": 620201,
+          "age_ms": 64.0
+        }
+      },
+      "assumed_model": {
+        "sign": 1,
+        "min_deg": -110.51539775214943,
+        "max_deg": 80.90755222851965,
+        "span_deg": 191.42294998066907,
+        "below_limit_deg": 0,
+        "above_limit_deg": 0,
+        "geometry_branch_valid": true
+      },
+      "observed_joint_span_deg": 191.42294998066907,
+      "urdf_span_deg": 270.00063137744917,
+      "span_minus_urdf_deg": -78.5776813967801,
+      "largest_contiguous_joint_span_deg": 191.42294998066907,
+      "continuous_width_exceeds_urdf": false,
+      "evidence_class": "within_limits_for_assumed_mapping",
+      "opposite_sign_model": {
+        "sign": -1,
+        "min_deg": -80.90755222851965,
+        "max_deg": 110.51539775214943,
+        "span_deg": 191.42294998066907,
+        "below_limit_deg": 0,
+        "above_limit_deg": 20.515187292999713,
+        "geometry_branch_valid": true
+      },
+      "eligible_for_provisional_comparison": true,
+      "sides_for_review": [],
+      "note": "本次观测未超出该 URDF 范围，不据此缩小限位"
+    },
+    {
+      "leg": "FR",
+      "joint": "calf",
+      "urdf_joint": "fr_calf_joint",
+      "port": "CAN 6",
+      "spi": "spi1.1",
+      "id": 3,
+      "ref_rad": 5.798857688903809,
+      "anchor_rad": -0.0023616824780580406,
+      "opening_deg": 20.970564776104325,
+      "sign": -1,
+      "ratio": 2.0,
+      "urdf_min_deg": 22.918311805232932,
+      "urdf_max_deg": 120.32113697747289,
+      "fresh_frames": 1375,
+      "quality_counts": {
+        "frames": 1375,
+        "duplicates": 5
+      },
+      "segment_count": 1,
+      "segments_raw_deg": [
+        {
+          "first_utc": "2026-12-08T22:49:51.855+00:00",
+          "last_utc": "2026-12-08T22:51:34.155+00:00",
+          "n": 1375,
+          "min": 129.9222737880951,
+          "min_at": {
+            "utc": "2026-12-08T22:51:03.400+00:00",
+            "frame_seq": 641091,
+            "age_ms": 37.0
+          },
+          "max": 333.0176482301008,
+          "max_at": {
+            "utc": "2026-12-08T22:51:15.637+00:00",
+            "frame_seq": 645645,
+            "age_ms": 44.0
+          }
+        }
+      ],
+      "raw_deg": {
+        "min": 129.9222737880951,
+        "min_at": {
+          "utc": "2026-12-08T22:51:03.400+00:00",
+          "frame_seq": 641091,
+          "age_ms": 37.0
+        },
+        "max": 333.0176482301008,
+        "max_at": {
+          "utc": "2026-12-08T22:51:15.637+00:00",
+          "frame_seq": 645645,
+          "age_ms": 44.0
+        }
+      },
+      "assumed_model": {
+        "sign": -1,
+        "min_deg": -0.5191027680057678,
+        "max_deg": 101.02858445299708,
+        "span_deg": 101.54768722100285,
+        "below_limit_deg": 23.4374145732387,
+        "above_limit_deg": 0,
+        "geometry_branch_valid": true
+      },
+      "observed_joint_span_deg": 101.54768722100285,
+      "urdf_span_deg": 97.40282517223996,
+      "span_minus_urdf_deg": 4.144862048762889,
+      "largest_contiguous_joint_span_deg": 101.54768722100285,
+      "continuous_width_exceeds_urdf": true,
+      "evidence_class": "continuous_width_exceeds_urdf",
+      "opposite_sign_model": {
+        "sign": 1,
+        "min_deg": -101.29921333008252,
+        "max_deg": 0.24847389092032104,
+        "span_deg": 101.54768722100285,
+        "below_limit_deg": 124.21752513531546,
+        "above_limit_deg": 0,
+        "geometry_branch_valid": false
+      },
+      "eligible_for_provisional_comparison": true,
+      "sides_for_review": [
+        "下限"
+      ],
+      "note": "按所列方向假设，观测超出下限；先复核安装方向和参考；同一连续片段的关节跨度大于 URDF，若传动比与关节映射正确，改正负号或零偏仍容不下两端"
+    },
+    {
+      "leg": "FL",
+      "joint": "hip",
+      "urdf_joint": "fl_hip_joint",
+      "port": "CAN 6",
+      "spi": "spi1.1",
+      "id": 4,
+      "ref_rad": 1.9783406257629395,
+      "anchor_rad": 0,
+      "opening_deg": null,
+      "sign": 1,
+      "ratio": 1.0,
+      "urdf_min_deg": -60.160568488736445,
+      "urdf_max_deg": 60.160568488736445,
+      "fresh_frames": 1375,
+      "quality_counts": {
+        "frames": 1375,
+        "duplicates": 5
+      },
+      "segment_count": 1,
+      "segments_raw_deg": [
+        {
+          "first_utc": "2026-12-08T22:49:51.855+00:00",
+          "last_utc": "2026-12-08T22:51:34.155+00:00",
+          "n": 1375,
+          "min": 53.00371595940299,
+          "min_at": {
+            "utc": "2026-12-08T22:50:43.431+00:00",
+            "frame_seq": 634384,
+            "age_ms": 54.0
+          },
+          "max": 217.76462636395541,
+          "max_at": {
+            "utc": "2026-12-08T22:51:31.248+00:00",
+            "frame_seq": 651451,
+            "age_ms": 31.0
+          }
+        }
+      ],
+      "raw_deg": {
+        "min": 53.00371595940299,
+        "min_at": {
+          "utc": "2026-12-08T22:50:43.431+00:00",
+          "frame_seq": 634384,
+          "age_ms": 54.0
+        },
+        "max": 217.76462636395541,
+        "max_at": {
+          "utc": "2026-12-08T22:51:31.248+00:00",
+          "frame_seq": 651451,
+          "age_ms": 31.0
+        }
+      },
+      "assumed_model": {
+        "sign": 1,
+        "min_deg": -60.34685233608371,
+        "max_deg": 104.41405806846872,
+        "span_deg": 164.76091040455242,
+        "below_limit_deg": 0.1862838473472621,
+        "above_limit_deg": 44.253489579732275,
+        "geometry_branch_valid": true
+      },
+      "observed_joint_span_deg": 164.76091040455242,
+      "urdf_span_deg": 120.32113697747289,
+      "span_minus_urdf_deg": 44.43977342707953,
+      "largest_contiguous_joint_span_deg": 164.76091040455242,
+      "continuous_width_exceeds_urdf": true,
+      "evidence_class": "continuous_width_exceeds_urdf",
+      "opposite_sign_model": {
+        "sign": -1,
+        "min_deg": -104.41405806846872,
+        "max_deg": 60.34685233608371,
+        "span_deg": 164.76091040455242,
+        "below_limit_deg": 44.253489579732275,
+        "above_limit_deg": 0.1862838473472621,
+        "geometry_branch_valid": true
+      },
+      "eligible_for_provisional_comparison": true,
+      "sides_for_review": [
+        "下限",
+        "上限"
+      ],
+      "note": "按所列方向假设，观测超出下限、上限；先复核安装方向和参考；同一连续片段的关节跨度大于 URDF，若传动比与关节映射正确，改正负号或零偏仍容不下两端"
+    },
+    {
+      "leg": "FL",
+      "joint": "thigh",
+      "urdf_joint": "fl_thigh_joint",
+      "port": "CAN 6",
+      "spi": "spi1.1",
+      "id": 5,
+      "ref_rad": -0.32807397842407227,
+      "anchor_rad": 0,
+      "opening_deg": null,
+      "sign": 1,
+      "ratio": 1.0,
+      "urdf_min_deg": -90.00021045914971,
+      "urdf_max_deg": 180.00042091829943,
+      "fresh_frames": 1375,
+      "quality_counts": {
+        "frames": 1375,
+        "duplicates": 5
+      },
+      "segment_count": 1,
+      "segments_raw_deg": [
+        {
+          "first_utc": "2026-12-08T22:49:51.855+00:00",
+          "last_utc": "2026-12-08T22:51:34.155+00:00",
+          "n": 1375,
+          "min": -74.0974711354234,
+          "min_at": {
+            "utc": "2026-12-08T22:50:31.437+00:00",
+            "frame_seq": 628496,
+            "age_ms": 40.0
+          },
+          "max": 29.276082745074746,
+          "max_at": {
+            "utc": "2026-12-08T22:50:29.027+00:00",
+            "frame_seq": 627275,
+            "age_ms": 27.0
+          }
+        }
+      ],
+      "raw_deg": {
+        "min": -74.0974711354234,
+        "min_at": {
+          "utc": "2026-12-08T22:50:31.437+00:00",
+          "frame_seq": 628496,
+          "age_ms": 40.0
+        },
+        "max": 29.276082745074746,
+        "max_at": {
+          "utc": "2026-12-08T22:50:29.027+00:00",
+          "frame_seq": 627275,
+          "age_ms": 27.0
+        }
+      },
+      "assumed_model": {
+        "sign": 1,
+        "min_deg": -55.30021680365803,
+        "max_deg": 48.07333707684012,
+        "span_deg": 103.37355388049815,
+        "below_limit_deg": 0,
+        "above_limit_deg": 0,
+        "geometry_branch_valid": true
+      },
+      "observed_joint_span_deg": 103.37355388049815,
+      "urdf_span_deg": 270.00063137744917,
+      "span_minus_urdf_deg": -166.62707749695102,
+      "largest_contiguous_joint_span_deg": 103.37355388049815,
+      "continuous_width_exceeds_urdf": false,
+      "evidence_class": "within_limits_for_assumed_mapping",
+      "opposite_sign_model": {
+        "sign": -1,
+        "min_deg": -48.07333707684012,
+        "max_deg": 55.30021680365803,
+        "span_deg": 103.37355388049815,
+        "below_limit_deg": 0,
+        "above_limit_deg": 0,
+        "geometry_branch_valid": true
+      },
+      "eligible_for_provisional_comparison": true,
+      "sides_for_review": [],
+      "note": "本次观测未超出该 URDF 范围，不据此缩小限位"
+    },
+    {
+      "leg": "FL",
+      "joint": "calf",
+      "urdf_joint": "fl_calf_joint",
+      "port": "CAN 6",
+      "spi": "spi1.1",
+      "id": 6,
+      "ref_rad": 1.9300199151039124,
+      "anchor_rad": 0.002365943535802167,
+      "opening_deg": 20.970320635479325,
+      "sign": -1,
+      "ratio": 2.0,
+      "urdf_min_deg": -120.32113697747289,
+      "urdf_max_deg": -22.918311805232932,
+      "fresh_frames": 1375,
+      "quality_counts": {
+        "frames": 1375,
+        "duplicates": 5
+      },
+      "segment_count": 1,
+      "segments_raw_deg": [
+        {
+          "first_utc": "2026-12-08T22:49:51.855+00:00",
+          "last_utc": "2026-12-08T22:51:34.155+00:00",
+          "n": 1375,
+          "min": 111.30071924253915,
+          "min_at": {
+            "utc": "2026-12-08T22:51:14.261+00:00",
+            "frame_seq": 645141,
+            "age_ms": 36.0
+          },
+          "max": 278.70401127091606,
+          "max_at": {
+            "utc": "2026-12-08T22:50:36.936+00:00",
+            "frame_seq": 631278,
+            "age_ms": 38.0
+          }
+        }
+      ],
+      "raw_deg": {
+        "min": 111.30071924253915,
+        "min_at": {
+          "utc": "2026-12-08T22:51:14.261+00:00",
+          "frame_seq": 645141,
+          "age_ms": 36.0
+        },
+        "max": 278.70401127091606,
+        "max_at": {
+          "utc": "2026-12-08T22:50:36.936+00:00",
+          "frame_seq": 631278,
+          "age_ms": 38.0
+        }
+      },
+      "assumed_model": {
+        "sign": -1,
+        "min_deg": -83.92544930046449,
+        "max_deg": -0.2238032862760358,
+        "span_deg": 83.70164601418846,
+        "below_limit_deg": 0,
+        "above_limit_deg": 22.694508518956898,
+        "geometry_branch_valid": true
+      },
+      "observed_joint_span_deg": 83.70164601418846,
+      "urdf_span_deg": 97.40282517223996,
+      "span_minus_urdf_deg": -13.701179158051502,
+      "largest_contiguous_joint_span_deg": 83.70164601418846,
+      "continuous_width_exceeds_urdf": false,
+      "evidence_class": "fits_width_but_shifted",
+      "opposite_sign_model": {
+        "sign": 1,
+        "min_deg": 0.4949204446114825,
+        "max_deg": 84.19656645879994,
+        "span_deg": 83.70164601418846,
+        "below_limit_deg": 0,
+        "above_limit_deg": 107.11487826403287,
+        "geometry_branch_valid": false
+      },
+      "eligible_for_provisional_comparison": true,
+      "sides_for_review": [
+        "上限"
+      ],
+      "note": "按所列方向假设，观测超出上限；先复核安装方向和参考；观测跨度可容于 URDF，先区分参考偏移与单端真实越界"
+    },
+    {
+      "leg": "RR",
+      "joint": "hip",
+      "urdf_joint": "rr_hip_joint",
+      "port": "CAN 2",
+      "spi": "spi4.0",
+      "id": 1,
+      "ref_rad": 2.599998712539673,
+      "anchor_rad": 0,
+      "opening_deg": null,
+      "sign": 1,
+      "ratio": 1.0,
+      "urdf_min_deg": -60.160568488736445,
+      "urdf_max_deg": 60.160568488736445,
+      "fresh_frames": 1324,
+      "quality_counts": {
+        "frames": 1324,
+        "duplicates": 15,
+        "no_new_data": 41,
+        "gap_over_1s": 1
+      },
+      "segment_count": 2,
+      "segments_raw_deg": [
+        {
+          "first_utc": "2026-12-08T22:49:51.855+00:00",
+          "last_utc": "2026-12-08T22:50:46.894+00:00",
+          "n": 747,
+          "min": 64.06944203752404,
+          "min_at": {
+            "utc": "2026-12-08T22:50:29.104+00:00",
+            "frame_seq": 627307,
+            "age_ms": 27.0
+          },
+          "max": 229.64401921752176,
+          "max_at": {
+            "utc": "2026-12-08T22:50:32.703+00:00",
+            "frame_seq": 629137,
+            "age_ms": 32.0
+          }
+        },
+        {
+          "first_utc": "2026-12-08T22:50:50.980+00:00",
+          "last_utc": "2026-12-08T22:51:34.155+00:00",
+          "n": 577,
+          "min": 70.97309672224945,
+          "min_at": {
+            "utc": "2026-12-08T22:50:55.242+00:00",
+            "frame_seq": 638086,
+            "age_ms": 71.0
+          },
+          "max": 215.96712548008315,
+          "max_at": {
+            "utc": "2026-12-08T22:50:57.693+00:00",
+            "frame_seq": 638989,
+            "age_ms": 47.0
+          }
+        }
+      ],
+      "raw_deg": {
+        "min": 64.06944203752404,
+        "min_at": {
+          "utc": "2026-12-08T22:50:29.104+00:00",
+          "frame_seq": 627307,
+          "age_ms": 27.0
+        },
+        "max": 229.64401921752176,
+        "max_at": {
+          "utc": "2026-12-08T22:50:32.703+00:00",
+          "frame_seq": 629137,
+          "age_ms": 32.0
+        }
+      },
+      "assumed_model": {
+        "sign": 1,
+        "min_deg": -84.89951093044697,
+        "max_deg": 80.67506624955075,
+        "span_deg": 165.57457717999773,
+        "below_limit_deg": 24.73894244171052,
+        "above_limit_deg": 20.514497760814308,
+        "geometry_branch_valid": true
+      },
+      "observed_joint_span_deg": 165.57457717999773,
+      "urdf_span_deg": 120.32113697747289,
+      "span_minus_urdf_deg": 45.25344020252484,
+      "largest_contiguous_joint_span_deg": 165.57457717999773,
+      "continuous_width_exceeds_urdf": true,
+      "evidence_class": "continuous_width_exceeds_urdf",
+      "opposite_sign_model": {
+        "sign": -1,
+        "min_deg": -80.67506624955075,
+        "max_deg": 84.89951093044697,
+        "span_deg": 165.57457717999773,
+        "below_limit_deg": 20.514497760814308,
+        "above_limit_deg": 24.73894244171052,
+        "geometry_branch_valid": true
+      },
+      "eligible_for_provisional_comparison": true,
+      "sides_for_review": [
+        "下限",
+        "上限"
+      ],
+      "note": "按所列方向假设，观测超出下限、上限；先复核安装方向和参考；同一连续片段的关节跨度大于 URDF，若传动比与关节映射正确，改正负号或零偏仍容不下两端；数据存在间断，可能漏记峰值"
+    },
+    {
+      "leg": "RR",
+      "joint": "thigh",
+      "urdf_joint": "rr_thigh_joint",
+      "port": "CAN 2",
+      "spi": "spi4.0",
+      "id": 2,
+      "ref_rad": 5.503675937652588,
+      "anchor_rad": 0,
+      "opening_deg": null,
+      "sign": 1,
+      "ratio": 1.0,
+      "urdf_min_deg": -90.00021045914971,
+      "urdf_max_deg": 180.00042091829943,
+      "fresh_frames": 1324,
+      "quality_counts": {
+        "frames": 1324,
+        "duplicates": 15,
+        "no_new_data": 41,
+        "gap_over_1s": 1
+      },
+      "segment_count": 2,
+      "segments_raw_deg": [
+        {
+          "first_utc": "2026-12-08T22:49:51.855+00:00",
+          "last_utc": "2026-12-08T22:50:46.894+00:00",
+          "n": 747,
+          "min": 285.66154248781453,
+          "min_at": {
+            "utc": "2026-12-08T22:50:13.797+00:00",
+            "frame_seq": 619568,
+            "age_ms": 34.0
+          },
+          "max": 422.18688799564114,
+          "max_at": {
+            "utc": "2026-12-08T22:50:31.220+00:00",
+            "frame_seq": 628382,
+            "age_ms": 44.0
+          }
+        },
+        {
+          "first_utc": "2026-12-08T22:50:50.980+00:00",
+          "last_utc": "2026-12-08T22:51:34.155+00:00",
+          "n": 577,
+          "min": 266.7934181132211,
+          "min_at": {
+            "utc": "2026-12-08T22:50:58.729+00:00",
+            "frame_seq": 639368,
+            "age_ms": 42.0
+          },
+          "max": 330.30147324248344,
+          "max_at": {
+            "utc": "2026-12-08T22:50:59.489+00:00",
+            "frame_seq": 639650,
+            "age_ms": 65.0
+          }
+        }
+      ],
+      "raw_deg": {
+        "min": 266.7934181132211,
+        "min_at": {
+          "utc": "2026-12-08T22:50:58.729+00:00",
+          "frame_seq": 639368,
+          "age_ms": 42.0
+        },
+        "max": 422.18688799564114,
+        "max_at": {
+          "utc": "2026-12-08T22:50:31.220+00:00",
+          "frame_seq": 628382,
+          "age_ms": 44.0
+        }
+      },
+      "assumed_model": {
+        "sign": 1,
+        "min_deg": -48.54398492197822,
+        "max_deg": 106.84948496044183,
+        "span_deg": 155.39346988242005,
+        "below_limit_deg": 0,
+        "above_limit_deg": 0,
+        "geometry_branch_valid": true
+      },
+      "observed_joint_span_deg": 155.39346988242005,
+      "urdf_span_deg": 270.00063137744917,
+      "span_minus_urdf_deg": -114.60716149502912,
+      "largest_contiguous_joint_span_deg": 136.52534550782661,
+      "continuous_width_exceeds_urdf": false,
+      "evidence_class": "within_limits_for_assumed_mapping",
+      "opposite_sign_model": {
+        "sign": -1,
+        "min_deg": -106.84948496044183,
+        "max_deg": 48.54398492197822,
+        "span_deg": 155.39346988242005,
+        "below_limit_deg": 16.849274501292115,
+        "above_limit_deg": 0,
+        "geometry_branch_valid": true
+      },
+      "eligible_for_provisional_comparison": true,
+      "sides_for_review": [],
+      "note": "本次观测未超出该 URDF 范围，不据此缩小限位；数据存在间断，可能漏记峰值"
+    },
+    {
+      "leg": "RR",
+      "joint": "calf",
+      "urdf_joint": "rr_calf_joint",
+      "port": "CAN 2",
+      "spi": "spi4.0",
+      "id": 3,
+      "ref_rad": 2.2315956354141235,
+      "anchor_rad": -0.0023616824780580406,
+      "opening_deg": 20.970564776104325,
+      "sign": -1,
+      "ratio": 2.0,
+      "urdf_min_deg": 22.918311805232932,
+      "urdf_max_deg": 120.32113697747289,
+      "fresh_frames": 1324,
+      "quality_counts": {
+        "frames": 1324,
+        "duplicates": 15,
+        "no_new_data": 41,
+        "gap_over_1s": 1
+      },
+      "segment_count": 2,
+      "segments_raw_deg": [
+        {
+          "first_utc": "2026-12-08T22:49:51.855+00:00",
+          "last_utc": "2026-12-08T22:50:46.894+00:00",
+          "n": 747,
+          "min": -70.89370260333723,
+          "min_at": {
+            "utc": "2026-12-08T22:50:35.035+00:00",
+            "frame_seq": 630297,
+            "age_ms": 27.0
+          },
+          "max": 129.16520196011254,
+          "max_at": {
+            "utc": "2026-12-08T22:49:58.204+00:00",
+            "frame_seq": 611685,
+            "age_ms": 29.0
+          }
+        },
+        {
+          "first_utc": "2026-12-08T22:50:50.980+00:00",
+          "last_utc": "2026-12-08T22:51:34.155+00:00",
+          "n": 577,
+          "min": 15.397870889397318,
+          "min_at": {
+            "utc": "2026-12-08T22:50:50.980+00:00",
+            "frame_seq": 636504,
+            "age_ms": 21.0
+          },
+          "max": 112.64459994287417,
+          "max_at": {
+            "utc": "2026-12-08T22:51:00.341+00:00",
+            "frame_seq": 639960,
+            "age_ms": 37.0
+          }
+        }
+      ],
+      "raw_deg": {
+        "min": -70.89370260333723,
+        "min_at": {
+          "utc": "2026-12-08T22:50:35.035+00:00",
+          "frame_seq": 630297,
+          "age_ms": 27.0
+        },
+        "max": 129.16520196011254,
+        "max_at": {
+          "utc": "2026-12-08T22:49:58.204+00:00",
+          "frame_seq": 611685,
+          "age_ms": 29.0
+        }
+      },
+      "assumed_model": {
+        "sign": -1,
+        "min_deg": -0.7874096740767575,
+        "max_deg": 99.24204260764813,
+        "span_deg": 100.02945228172489,
+        "below_limit_deg": 23.70572147930969,
+        "above_limit_deg": 0,
+        "geometry_branch_valid": true
+      },
+      "observed_joint_span_deg": 100.02945228172489,
+      "urdf_span_deg": 97.40282517223996,
+      "span_minus_urdf_deg": 2.6266271094849287,
+      "largest_contiguous_joint_span_deg": 100.02945228172489,
+      "continuous_width_exceeds_urdf": true,
+      "evidence_class": "continuous_width_exceeds_urdf",
+      "opposite_sign_model": {
+        "sign": 1,
+        "min_deg": -99.51267148473357,
+        "max_deg": 0.5167807969913107,
+        "span_deg": 100.02945228172489,
+        "below_limit_deg": 122.4309832899665,
+        "above_limit_deg": 0,
+        "geometry_branch_valid": false
+      },
+      "eligible_for_provisional_comparison": true,
+      "sides_for_review": [
+        "下限"
+      ],
+      "note": "按所列方向假设，观测超出下限；先复核安装方向和参考；同一连续片段的关节跨度大于 URDF，若传动比与关节映射正确，改正负号或零偏仍容不下两端；数据存在间断，可能漏记峰值"
+    },
+    {
+      "leg": "RL",
+      "joint": "hip",
+      "urdf_joint": "rl_hip_joint",
+      "port": "CAN 3",
+      "spi": "spi4.1",
+      "id": 1,
+      "ref_rad": -0.3085775375366211,
+      "anchor_rad": 0,
+      "opening_deg": null,
+      "sign": 1,
+      "ratio": 1.0,
+      "urdf_min_deg": -60.160568488736445,
+      "urdf_max_deg": 60.160568488736445,
+      "fresh_frames": 684,
+      "quality_counts": {
+        "frames": 684,
+        "duplicates": 13,
+        "expired": 1,
+        "no_new_data": 682
+      },
+      "segment_count": 1,
+      "segments_raw_deg": [
+        {
+          "first_utc": "2026-12-08T22:49:51.855+00:00",
+          "last_utc": "2026-12-08T22:50:42.208+00:00",
+          "n": 684,
+          "min": -78.08373345958293,
+          "min_at": {
+            "utc": "2026-12-08T22:50:40.442+00:00",
+            "frame_seq": 633046,
+            "age_ms": 71.0
+          },
+          "max": 106.77860125723544,
+          "max_at": {
+            "utc": "2026-12-08T22:50:42.208+00:00",
+            "frame_seq": 633931,
+            "age_ms": 34.0
+          }
+        }
+      ],
+      "raw_deg": {
+        "min": -78.08373345958293,
+        "min_at": {
+          "utc": "2026-12-08T22:50:40.442+00:00",
+          "frame_seq": 633046,
+          "age_ms": 71.0
+        },
+        "max": 106.77860125723544,
+        "max_at": {
+          "utc": "2026-12-08T22:50:42.208+00:00",
+          "frame_seq": 633931,
+          "age_ms": 34.0
+        }
+      },
+      "assumed_model": {
+        "sign": 1,
+        "min_deg": -60.4035429061948,
+        "max_deg": 124.45879181062357,
+        "span_deg": 184.86233471681837,
+        "below_limit_deg": 0.24297441745835613,
+        "above_limit_deg": 64.29822332188712,
+        "geometry_branch_valid": true
+      },
+      "observed_joint_span_deg": 184.86233471681837,
+      "urdf_span_deg": 120.32113697747289,
+      "span_minus_urdf_deg": 64.54119773934548,
+      "largest_contiguous_joint_span_deg": 184.86233471681837,
+      "continuous_width_exceeds_urdf": true,
+      "evidence_class": "continuous_width_exceeds_urdf",
+      "opposite_sign_model": {
+        "sign": -1,
+        "min_deg": -124.45879181062357,
+        "max_deg": 60.4035429061948,
+        "span_deg": 184.86233471681837,
+        "below_limit_deg": 64.29822332188712,
+        "above_limit_deg": 0.24297441745835613,
+        "geometry_branch_valid": true
+      },
+      "eligible_for_provisional_comparison": true,
+      "sides_for_review": [
+        "下限",
+        "上限"
+      ],
+      "note": "按所列方向假设，观测超出下限、上限；先复核安装方向和参考；同一连续片段的关节跨度大于 URDF，若传动比与关节映射正确，改正负号或零偏仍容不下两端；数据存在间断，可能漏记峰值"
+    },
+    {
+      "leg": "RL",
+      "joint": "thigh",
+      "urdf_joint": "rl_thigh_joint",
+      "port": "CAN 3",
+      "spi": "spi4.1",
+      "id": 2,
+      "ref_rad": 0.19600313901901245,
+      "anchor_rad": 0,
+      "opening_deg": null,
+      "sign": 1,
+      "ratio": 1.0,
+      "urdf_min_deg": -180.00042091829943,
+      "urdf_max_deg": 90.00021045914971,
+      "fresh_frames": 684,
+      "quality_counts": {
+        "frames": 684,
+        "duplicates": 13,
+        "expired": 1,
+        "no_new_data": 682
+      },
+      "segment_count": 1,
+      "segments_raw_deg": [
+        {
+          "first_utc": "2026-12-08T22:49:51.855+00:00",
+          "last_utc": "2026-12-08T22:50:42.208+00:00",
+          "n": 684,
+          "min": 13.299835705628977,
+          "min_at": {
+            "utc": "2026-12-08T22:50:42.208+00:00",
+            "frame_seq": 633932,
+            "age_ms": 34.0
+          },
+          "max": 38.54712539235618,
+          "max_at": {
+            "utc": "2026-12-08T22:50:40.442+00:00",
+            "frame_seq": 633047,
+            "age_ms": 71.0
+          }
+        }
+      ],
+      "raw_deg": {
+        "min": 13.299835705628977,
+        "min_at": {
+          "utc": "2026-12-08T22:50:42.208+00:00",
+          "frame_seq": 633932,
+          "age_ms": 34.0
+        },
+        "max": 38.54712539235618,
+        "max_at": {
+          "utc": "2026-12-08T22:50:40.442+00:00",
+          "frame_seq": 633047,
+          "age_ms": 71.0
+        }
+      },
+      "assumed_model": {
+        "sign": 1,
+        "min_deg": 2.0696830685236165,
+        "max_deg": 27.316972755250816,
+        "span_deg": 25.2472896867272,
+        "below_limit_deg": 0,
+        "above_limit_deg": 0,
+        "geometry_branch_valid": true
+      },
+      "observed_joint_span_deg": 25.2472896867272,
+      "urdf_span_deg": 270.00063137744917,
+      "span_minus_urdf_deg": -244.75334169072198,
+      "largest_contiguous_joint_span_deg": 25.2472896867272,
+      "continuous_width_exceeds_urdf": false,
+      "evidence_class": "within_limits_for_assumed_mapping",
+      "opposite_sign_model": {
+        "sign": -1,
+        "min_deg": -27.316972755250816,
+        "max_deg": -2.0696830685236165,
+        "span_deg": 25.2472896867272,
+        "below_limit_deg": 0,
+        "above_limit_deg": 0,
+        "geometry_branch_valid": true
+      },
+      "eligible_for_provisional_comparison": true,
+      "sides_for_review": [],
+      "note": "本次观测未超出该 URDF 范围，不据此缩小限位；数据存在间断，可能漏记峰值"
+    },
+    {
+      "leg": "RL",
+      "joint": "calf",
+      "urdf_joint": "rl_calf_joint",
+      "port": "CAN 3",
+      "spi": "spi4.1",
+      "id": 3,
+      "ref_rad": 5.914485216140747,
+      "anchor_rad": 0.002365943535802167,
+      "opening_deg": 20.970320635479325,
+      "sign": -1,
+      "ratio": 2.0,
+      "urdf_min_deg": -120.32113697747289,
+      "urdf_max_deg": -22.918311805232932,
+      "fresh_frames": 684,
+      "quality_counts": {
+        "frames": 684,
+        "duplicates": 13,
+        "expired": 1,
+        "no_new_data": 682
+      },
+      "segment_count": 1,
+      "segments_raw_deg": [
+        {
+          "first_utc": "2026-12-08T22:49:51.855+00:00",
+          "last_utc": "2026-12-08T22:50:42.208+00:00",
+          "n": 684,
+          "min": 338.78145362537776,
+          "min_at": {
+            "utc": "2026-12-08T22:49:55.889+00:00",
+            "frame_seq": 610518,
+            "age_ms": 49.0
+          },
+          "max": 338.8098125708117,
+          "max_at": {
+            "utc": "2026-12-08T22:49:57.987+00:00",
+            "frame_seq": 611580,
+            "age_ms": 37.0
+          }
+        }
+      ],
+      "raw_deg": {
+        "min": 338.78145362537776,
+        "min_at": {
+          "utc": "2026-12-08T22:49:55.889+00:00",
+          "frame_seq": 610518,
+          "age_ms": 49.0
+        },
+        "max": 338.8098125708117,
+        "max_at": {
+          "utc": "2026-12-08T22:49:57.987+00:00",
+          "frame_seq": 611580,
+          "age_ms": 37.0
+        }
+      },
+      "assumed_model": {
+        "sign": -1,
+        "min_deg": 0.16817273245452408,
+        "max_deg": 0.18235220517148515,
+        "span_deg": 0.014179472716961072,
+        "below_limit_deg": 0,
+        "above_limit_deg": 23.10066401040442,
+        "geometry_branch_valid": true
+      },
+      "observed_joint_span_deg": 0.014179472716961072,
+      "urdf_span_deg": 97.40282517223996,
+      "span_minus_urdf_deg": -97.388645699523,
+      "largest_contiguous_joint_span_deg": 0.014179472716961072,
+      "continuous_width_exceeds_urdf": false,
+      "evidence_class": "fits_width_but_shifted",
+      "opposite_sign_model": {
+        "sign": 1,
+        "min_deg": 0.08876495316396155,
+        "max_deg": 0.10294442588092262,
+        "span_deg": 0.014179472716961072,
+        "below_limit_deg": 0,
+        "above_limit_deg": 23.021256231113856,
+        "geometry_branch_valid": true
+      },
+      "eligible_for_provisional_comparison": true,
+      "sides_for_review": [
+        "上限"
+      ],
+      "note": "按所列方向假设，观测超出上限；先复核安装方向和参考；观测跨度可容于 URDF，先区分参考偏移与单端真实越界；本段观测跨度不足 1°，未展示明显摆动；数据存在间断，可能漏记峰值"
+    }
+  ]
+}

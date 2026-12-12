@@ -1,0 +1,177 @@
+{
+  "policy": {
+    "backend": "ort-capi-dynamic",
+    "golden_max_abs_err": 1.7881393432617188e-07,
+    "golden_steps_checked": 4,
+    "name": "lope12_prone_stand_up",
+    "sha256": "5d7e67a1adcb3d6374de0928c44cc337870c376cf3fd6a80ba8abc70613566c6",
+    "warmup_last_us": 46,
+    "warmup_max_us": 133
+  },
+  "policy_log_sha256": "9df6c26505bc6a25d6b84c5ee273de427f3cd09fa9f8a863eb6f3214f9968203",
+  "valid_samples": 5979,
+  "skipped": 6,
+  "duration_s": 30.001448100999994,
+  "policy_updates": 1497,
+  "start_pose_samples": 0,
+  "history_resets": 2,
+  "skips_after_first_valid": 0,
+  "inference_us": {
+    "min": 111,
+    "median": 293,
+    "p99": 672,
+    "max": 2375
+  },
+  "pd_sample_interval_us": {
+    "min": 1153,
+    "median": 5002,
+    "p99": 5795,
+    "max": 49263
+  },
+  "max_joint_age_plus_queue_ms": {
+    "min": 11.568728000021721,
+    "median": 19.646537000033458,
+    "p99": 26.06900500001485,
+    "max": 68.08409700004123
+  },
+  "imu_age_plus_queue_ms": {
+    "min": 0.6783819999697517,
+    "median": 5.390966000031265,
+    "p99": 10.319916999993861,
+    "max": 52.38262400000567
+  },
+  "joint_stats": {
+    "FR_hip": {
+      "target_deg": [
+        3.674984136699007,
+        13.87882145006085
+      ],
+      "torque_nm": [
+        -11.250113916397094,
+        -3.9630397140979765
+      ],
+      "at_torque_cap": 0
+    },
+    "FR_thigh": {
+      "target_deg": [
+        -26.649336196071786,
+        -21.996274946642476
+      ],
+      "torque_nm": [
+        -1.8715147742629024,
+        1.4874819135665875
+      ],
+      "at_torque_cap": 0
+    },
+    "FR_calf": {
+      "target_deg": [
+        22.918311805232932,
+        22.918311805232932
+      ],
+      "torque_nm": [
+        17.0,
+        17.0
+      ],
+      "at_torque_cap": 5979
+    },
+    "FL_hip": {
+      "target_deg": [
+        -20.175700911942542,
+        -10.676457375622753
+      ],
+      "torque_nm": [
+        -1.5344196677207946,
+        5.226138707995415
+      ],
+      "at_torque_cap": 0
+    },
+    "FL_thigh": {
+      "target_deg": [
+        21.733903474960194,
+        31.860631367687176
+      ],
+      "torque_nm": [
+        1.3044511163234707,
+        8.644632484912872
+      ],
+      "at_torque_cap": 0
+    },
+    "FL_calf": {
+      "target_deg": [
+        -22.918311805232932,
+        -22.918311805232932
+      ],
+      "torque_nm": [
+        -17.0,
+        -17.0
+      ],
+      "at_torque_cap": 5979
+    },
+    "RR_hip": {
+      "target_deg": [
+        -17.18188897984797,
+        -16.664367253983396
+      ],
+      "torque_nm": [
+        5.460249829292297,
+        6.216837239265442
+      ],
+      "at_torque_cap": 0
+    },
+    "RR_thigh": {
+      "target_deg": [
+        -44.180557762340996,
+        -25.752931070341912
+      ],
+      "torque_nm": [
+        -12.25451861858368,
+        0.7752416110038762
+      ],
+      "at_torque_cap": 0
+    },
+    "RR_calf": {
+      "target_deg": [
+        22.918311805232932,
+        22.918311805232932
+      ],
+      "torque_nm": [
+        17.0,
+        17.0
+      ],
+      "at_torque_cap": 5979
+    },
+    "RL_hip": {
+      "target_deg": [
+        17.524858391283697,
+        19.861459276155887
+      ],
+      "torque_nm": [
+        -2.814151406288147,
+        -0.9807786285877228
+      ],
+      "at_torque_cap": 0
+    },
+    "RL_thigh": {
+      "target_deg": [
+        8.914873813312385,
+        18.786201296178728
+      ],
+      "torque_nm": [
+        -7.161015368103982,
+        -0.16696399211883595
+      ],
+      "at_torque_cap": 0
+    },
+    "RL_calf": {
+      "target_deg": [
+        -56.38966612722092,
+        -22.918311805232932
+      ],
+      "torque_nm": [
+        -17.0,
+        -17.0
+      ],
+      "at_torque_cap": 5979
+    }
+  }
+}

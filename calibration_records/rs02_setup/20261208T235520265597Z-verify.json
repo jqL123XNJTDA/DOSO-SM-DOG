@@ -1,0 +1,581 @@
+{
+  "stage": "verify",
+  "rows": [
+    {
+      "spi": "spi1.1",
+      "id": 1,
+      "periodic": 999,
+      "max_gap_ms": 29.3,
+      "status_age_ms": 11.8,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi1.1",
+      "id": 2,
+      "periodic": 999,
+      "max_gap_ms": 24.6,
+      "status_age_ms": 7.6,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi1.1",
+      "id": 3,
+      "periodic": 999,
+      "max_gap_ms": 25.4,
+      "status_age_ms": 7.6,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi1.1",
+      "id": 4,
+      "periodic": 998,
+      "max_gap_ms": 27.8,
+      "status_age_ms": 11.8,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi1.1",
+      "id": 5,
+      "periodic": 998,
+      "max_gap_ms": 29.3,
+      "status_age_ms": 11.8,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi1.1",
+      "id": 6,
+      "periodic": 998,
+      "max_gap_ms": 25.4,
+      "status_age_ms": 7.6,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi4.0",
+      "id": 1,
+      "periodic": 998,
+      "max_gap_ms": 32.8,
+      "status_age_ms": 3.4,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi4.0",
+      "id": 2,
+      "periodic": 998,
+      "max_gap_ms": 32.0,
+      "status_age_ms": 11.2,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi4.0",
+      "id": 3,
+      "periodic": 999,
+      "max_gap_ms": 31.9,
+      "status_age_ms": 6.5,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi4.1",
+      "id": 1,
+      "periodic": 998,
+      "max_gap_ms": 32.9,
+      "status_age_ms": 10.1,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi4.1",
+      "id": 2,
+      "periodic": 999,
+      "max_gap_ms": 32.4,
+      "status_age_ms": 10.7,
+      "reset": true,
+      "timeout_ticks": 2000
+    },
+    {
+      "spi": "spi4.1",
+      "id": 3,
+      "periodic": 997,
+      "max_gap_ms": 32.4,
+      "status_age_ms": 10.7,
+      "reset": true,
+      "timeout_ticks": 2000
+    }
+  ],
+  "tx": {
+    "read": 12
+  },
+  "wire_types": {
+    "24": 13225,
+    "17": 26228
+  },
+  "report_addresses": {
+    "(24, 253)": 13225
+  },
+  "existing_stop_commands": 0,
+  "watchdog_readback_pass": true,
+  "continuous_reset_pass": true,
+  "supervisor_samples": [
+    {
+      "state": "TRIPPED",
+      "active": false,
+      "ready": false,
+      "commissioned": false,
+      "stop_confirmed": true,
+      "stop_pending": false,
+      "can_reset": true,
+      "q_online": 12,
+      "ticks": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "enabled": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "faults": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "blockers": [
+        "板端缺少标定或实机验收记录，关节方向、外置 IMU 安装方向、急停及通信超时尚未核准",
+        "操作员一键失能"
+      ]
+    },
+    {
+      "state": "TRIPPED",
+      "active": false,
+      "ready": false,
+      "commissioned": false,
+      "stop_confirmed": true,
+      "stop_pending": false,
+      "can_reset": true,
+      "q_online": 12,
+      "ticks": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "enabled": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "faults": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "blockers": [
+        "板端缺少标定或实机验收记录，关节方向、外置 IMU 安装方向、急停及通信超时尚未核准",
+        "操作员一键失能"
+      ]
+    },
+    {
+      "state": "TRIPPED",
+      "active": false,
+      "ready": false,
+      "commissioned": false,
+      "stop_confirmed": true,
+      "stop_pending": false,
+      "can_reset": true,
+      "q_online": 12,
+      "ticks": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "enabled": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "faults": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "blockers": [
+        "板端缺少标定或实机验收记录，关节方向、外置 IMU 安装方向、急停及通信超时尚未核准",
+        "操作员一键失能"
+      ]
+    },
+    {
+      "state": "TRIPPED",
+      "active": false,
+      "ready": false,
+      "commissioned": false,
+      "stop_confirmed": true,
+      "stop_pending": false,
+      "can_reset": true,
+      "q_online": 12,
+      "ticks": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "enabled": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "faults": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "blockers": [
+        "板端缺少标定或实机验收记录，关节方向、外置 IMU 安装方向、急停及通信超时尚未核准",
+        "操作员一键失能"
+      ]
+    },
+    {
+      "state": "TRIPPED",
+      "active": false,
+      "ready": false,
+      "commissioned": false,
+      "stop_confirmed": true,
+      "stop_pending": false,
+      "can_reset": true,
+      "q_online": 12,
+      "ticks": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "enabled": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "faults": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "blockers": [
+        "板端缺少标定或实机验收记录，关节方向、外置 IMU 安装方向、急停及通信超时尚未核准",
+        "操作员一键失能"
+      ]
+    },
+    {
+      "state": "TRIPPED",
+      "active": false,
+      "ready": false,
+      "commissioned": false,
+      "stop_confirmed": true,
+      "stop_pending": false,
+      "can_reset": true,
+      "q_online": 12,
+      "ticks": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "enabled": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "faults": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "blockers": [
+        "板端缺少标定或实机验收记录，关节方向、外置 IMU 安装方向、急停及通信超时尚未核准",
+        "操作员一键失能"
+      ]
+    },
+    {
+      "state": "TRIPPED",
+      "active": false,
+      "ready": false,
+      "commissioned": false,
+      "stop_confirmed": true,
+      "stop_pending": false,
+      "can_reset": true,
+      "q_online": 12,
+      "ticks": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "enabled": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "faults": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "blockers": [
+        "板端缺少标定或实机验收记录，关节方向、外置 IMU 安装方向、急停及通信超时尚未核准",
+        "操作员一键失能"
+      ]
+    },
+    {
+      "state": "TRIPPED",
+      "active": false,
+      "ready": false,
+      "commissioned": false,
+      "stop_confirmed": true,
+      "stop_pending": false,
+      "can_reset": true,
+      "q_online": 12,
+      "ticks": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "enabled": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "faults": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "blockers": [
+        "板端缺少标定或实机验收记录，关节方向、外置 IMU 安装方向、急停及通信超时尚未核准",
+        "操作员一键失能"
+      ]
+    }
+  ],
+  "supervisor_checks_pass": true,
+  "utc": "2026-12-08T23:55:20.265597+00:00",
+  "exit_code": 0,
+  "script_sha256": "d14a40f45230784b98d34f3711e4d083c281ad363c95aae7acd232b600927680",
+  "stderr": ""
+}

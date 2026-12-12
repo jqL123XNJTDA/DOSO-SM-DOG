@@ -1,0 +1,127 @@
+{
+  "stage": "inspect",
+  "rows": [
+    {
+      "spi": "spi1.1",
+      "id": 1,
+      "periodic": 0,
+      "max_gap_ms": 600.1,
+      "status_age_ms": 71.3,
+      "reset": true,
+      "timeout_ticks": 0
+    },
+    {
+      "spi": "spi1.1",
+      "id": 2,
+      "periodic": 0,
+      "max_gap_ms": 600.1,
+      "status_age_ms": 71.3,
+      "reset": true,
+      "timeout_ticks": 0
+    },
+    {
+      "spi": "spi1.1",
+      "id": 3,
+      "periodic": 0,
+      "max_gap_ms": 600.1,
+      "status_age_ms": 71.3,
+      "reset": true,
+      "timeout_ticks": 0
+    },
+    {
+      "spi": "spi1.1",
+      "id": 4,
+      "periodic": 0,
+      "max_gap_ms": 600.1,
+      "status_age_ms": 71.3,
+      "reset": true,
+      "timeout_ticks": 0
+    },
+    {
+      "spi": "spi1.1",
+      "id": 5,
+      "periodic": 0,
+      "max_gap_ms": 600.1,
+      "status_age_ms": 71.3,
+      "reset": true,
+      "timeout_ticks": 0
+    },
+    {
+      "spi": "spi1.1",
+      "id": 6,
+      "periodic": 0,
+      "max_gap_ms": 600.1,
+      "status_age_ms": 71.3,
+      "reset": true,
+      "timeout_ticks": 0
+    },
+    {
+      "spi": "spi4.0",
+      "id": 1,
+      "periodic": 0,
+      "max_gap_ms": 600.1,
+      "status_age_ms": 18.3,
+      "reset": true,
+      "timeout_ticks": 0
+    },
+    {
+      "spi": "spi4.0",
+      "id": 2,
+      "periodic": 0,
+      "max_gap_ms": 600.1,
+      "status_age_ms": 18.3,
+      "reset": true,
+      "timeout_ticks": 0
+    },
+    {
+      "spi": "spi4.0",
+      "id": 3,
+      "periodic": 0,
+      "max_gap_ms": 600.1,
+      "status_age_ms": 18.3,
+      "reset": true,
+      "timeout_ticks": 0
+    },
+    {
+      "spi": "spi4.1",
+      "id": 1,
+      "periodic": 0,
+      "max_gap_ms": 600.1,
+      "status_age_ms": 73.7,
+      "reset": true,
+      "timeout_ticks": 0
+    },
+    {
+      "spi": "spi4.1",
+      "id": 2,
+      "periodic": 0,
+      "max_gap_ms": 600.1,
+      "status_age_ms": 73.7,
+      "reset": true,
+      "timeout_ticks": 0
+    },
+    {
+      "spi": "spi4.1",
+      "id": 3,
+      "periodic": 0,
+      "max_gap_ms": 600.1,
+      "status_age_ms": 73.7,
+      "reset": true,
+      "timeout_ticks": 0
+    }
+  ],
+  "tx": {},
+  "wire_types": {
+    "17": 1470,
+    "4": 123,
+    "2": 123
+  },
+  "report_addresses": {
+    "(2, 253)": 123
+  },
+  "existing_stop_commands": 123,
+  "utc": "2026-12-08T23:54:12.778679+00:00",
+  "exit_code": 0,
+  "script_sha256": "4aa878aeddbd35bcf855f69c385c3e2219264101ed61b6d7c37d52d4b58a94aa",
+  "stderr": ""
+}

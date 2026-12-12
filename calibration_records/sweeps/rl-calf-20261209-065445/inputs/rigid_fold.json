@@ -1,0 +1,116 @@
+{
+  "schema": "v67-rigid-fold/v1",
+  "urdf_sha256": "8469f0ae0c90c4cbfe485fa408caf25d0766539aa452b6d6587528f10898c7a9",
+  "method": "original visual STL, single knee axis, no wrap, rigid bodies; thigh vs distal calf and entire foot",
+  "hinge_mask": "calf local x below cut, sheet clipped without a cap",
+  "calf_proximal_cut_mm": 35,
+  "angular_uncertainty_unit": "degrees about positive Y in zero knee frame",
+  "start": "most open simulation knee angle",
+  "contact_scope": "same-leg thigh vs calf/foot only; no chassis, cable, compressibility, load or verified mechanical stop",
+  "legs": {
+    "FR": {
+      "model_rad": -0.0023616824780580406,
+      "opening_deg": 20.970564776104325,
+      "contact_pair": "thigh-calf",
+      "model_sim_lower_rad": 0.4,
+      "model_sim_upper_rad": 2.1,
+      "outside_sim_range": true,
+      "thigh_calf": {
+        "clear_bound_deg": -0.13528392096459838,
+        "intersection_deg": -0.13534495612084838,
+        "xyz_mm_at_intersection": [
+          186.74293736189261,
+          15.185005867520285,
+          -34.6050624243962
+        ]
+      },
+      "thigh_foot": {
+        "clear_bound_deg": -3.721831772527099,
+        "intersection_deg": -3.7219538428395986,
+        "xyz_mm_at_intersection": [
+          212.21865016446563,
+          13.881245241769518,
+          -38.89728691053833
+        ]
+      }
+    },
+    "FL": {
+      "model_rad": 0.002365943535802167,
+      "opening_deg": 20.970320635479325,
+      "contact_pair": "thigh-calf",
+      "model_sim_lower_rad": -2.1,
+      "model_sim_upper_rad": -0.4,
+      "outside_sim_range": true,
+      "thigh_calf": {
+        "clear_bound_deg": -0.13552806158959835,
+        "intersection_deg": -0.13558909674584835,
+        "xyz_mm_at_intersection": [
+          186.74243052080826,
+          -15.182836717910568,
+          -34.60412573618029
+        ]
+      },
+      "thigh_foot": {
+        "clear_bound_deg": -3.721831772527099,
+        "intersection_deg": -3.7219538428395986,
+        "xyz_mm_at_intersection": [
+          212.2186384693337,
+          -13.881270102152632,
+          -38.89729749987044
+        ]
+      }
+    },
+    "RR": {
+      "model_rad": -0.0023616824780580406,
+      "opening_deg": 20.970564776104325,
+      "contact_pair": "thigh-calf",
+      "model_sim_lower_rad": 0.4,
+      "model_sim_upper_rad": 2.1,
+      "outside_sim_range": true,
+      "thigh_calf": {
+        "clear_bound_deg": -0.13528392096459838,
+        "intersection_deg": -0.13534495612084838,
+        "xyz_mm_at_intersection": [
+          186.74298133475344,
+          15.18501575804825,
+          -34.605093685681354
+        ]
+      },
+      "thigh_foot": {
+        "clear_bound_deg": -3.721587631902099,
+        "intersection_deg": -3.721709702214599,
+        "xyz_mm_at_intersection": [
+          212.21943757146812,
+          13.881848942328274,
+          -38.89732816385935
+        ]
+      }
+    },
+    "RL": {
+      "model_rad": 0.002365943535802167,
+      "opening_deg": 20.970320635479325,
+      "contact_pair": "thigh-calf",
+      "model_sim_lower_rad": -2.1,
+      "model_sim_upper_rad": -0.4,
+      "outside_sim_range": true,
+      "thigh_calf": {
+        "clear_bound_deg": -0.13552806158959835,
+        "intersection_deg": -0.13558909674584835,
+        "xyz_mm_at_intersection": [
+          186.74248407588817,
+          -15.182848461166893,
+          -34.60416405766603
+        ]
+      },
+      "thigh_foot": {
+        "clear_bound_deg": -3.721587631902099,
+        "intersection_deg": -3.721709702214599,
+        "xyz_mm_at_intersection": [
+          212.2194262278979,
+          -13.881873055302481,
+          -38.89733843478275
+        ]
+      }
+    }
+  }
+}

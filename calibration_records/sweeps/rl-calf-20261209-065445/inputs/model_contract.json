@@ -1,0 +1,290 @@
+{
+  "version": "v67_sim_r6_headless_limits20261115",
+  "shell_source": "design/v67_continuous_head_tail",
+  "mass_kg": 13.333464609253827,
+  "base_mass_kg": 3.9832456653083246,
+  "base_com_m": [
+    0.000673072100175455,
+    2.019719856227102e-06,
+    0.0604449763446066
+  ],
+  "base_inertia_kg_m2": [
+    [
+      0.026186688874810366,
+      1.1893470588279371e-07,
+      -0.00014737000837463683
+    ],
+    [
+      1.1893470588279371e-07,
+      0.04544589549036445,
+      -7.432925984581223e-07
+    ],
+    [
+      -0.00014737000837463683,
+      -7.432925984581223e-07,
+      0.05777779817899546
+    ]
+  ],
+  "parts": [
+    {
+      "name": "body_upper",
+      "mass_kg": 0.29292486061807216,
+      "density_kg_m3_assumed": 1270.0,
+      "com_m": [
+        -0.00017415973831763274,
+        2.044505895549899e-05,
+        0.13063903738982713
+      ]
+    },
+    {
+      "name": "body_right",
+      "mass_kg": 0.10433454702436751,
+      "density_kg_m3_assumed": 1270.0,
+      "com_m": [
+        0.00464169519246832,
+        -0.10685105594583039,
+        0.06578772804812312
+      ]
+    },
+    {
+      "name": "body_left",
+      "mass_kg": 0.10439583060462305,
+      "density_kg_m3_assumed": 1270.0,
+      "com_m": [
+        0.004652452204177993,
+        0.10684898957392192,
+        0.06578242944574351
+      ]
+    },
+    {
+      "name": "body_lower",
+      "mass_kg": 0.2554089281691511,
+      "density_kg_m3_assumed": 1270.0,
+      "com_m": [
+        0.0038986898281837064,
+        -1.6273371834109162e-05,
+        -0.0022607416387773306
+      ]
+    },
+    {
+      "name": "body_front_panel",
+      "mass_kg": 0.07507689180585822,
+      "density_kg_m3_assumed": 1270.0,
+      "com_m": [
+        0.1329745628831562,
+        -8.139347198112983e-07,
+        0.06452708465715346
+      ]
+    },
+    {
+      "name": "body_rear_panel",
+      "mass_kg": 0.06918404692207414,
+      "density_kg_m3_assumed": 1270.0,
+      "com_m": [
+        -0.1330000091821349,
+        -8.505767986576766e-07,
+        0.06823969173434373
+      ]
+    },
+    {
+      "name": "mount_L_rear_lower",
+      "mass_kg": 0.001819498844696032,
+      "density_kg_m3_assumed": 2700.0,
+      "com_m": [
+        -0.040000001030247284,
+        0.10075000039043297,
+        0.021457765156256508
+      ]
+    },
+    {
+      "name": "mount_L_rear_upper",
+      "mass_kg": 0.0018194987116446689,
+      "density_kg_m3_assumed": 2700.0,
+      "com_m": [
+        -0.040000001030247236,
+        0.10075000038992517,
+        0.09854226510297952
+      ]
+    },
+    {
+      "name": "mount_L_front_lower",
+      "mass_kg": 0.0017222692786557363,
+      "density_kg_m3_assumed": 2700.0,
+      "com_m": [
+        0.04000000104115027,
+        0.1007499992847444,
+        0.020411524900346208
+      ]
+    },
+    {
+      "name": "mount_L_front_upper",
+      "mass_kg": 0.0017222692921828881,
+      "density_kg_m3_assumed": 2700.0,
+      "com_m": [
+        0.04000000104115019,
+        0.1007499992847446,
+        0.09958847669616047
+      ]
+    },
+    {
+      "name": "mount_R_rear_lower",
+      "mass_kg": 0.001819498845779263,
+      "density_kg_m3_assumed": 2700.0,
+      "com_m": [
+        -0.04000000103024728,
+        -0.10075000039046693,
+        0.021457738730096966
+      ]
+    },
+    {
+      "name": "mount_R_rear_upper",
+      "mass_kg": 0.0018194987288149959,
+      "density_kg_m3_assumed": 2700.0,
+      "com_m": [
+        -0.0400000010302472,
+        -0.10075000039046675,
+        0.09854223880175948
+      ]
+    },
+    {
+      "name": "mount_R_front_lower",
+      "mass_kg": 0.0017222692786557363,
+      "density_kg_m3_assumed": 2700.0,
+      "com_m": [
+        0.04000000104115025,
+        -0.1007499992847444,
+        0.020411524900346208
+      ]
+    },
+    {
+      "name": "mount_R_front_upper",
+      "mass_kg": 0.0017222692921828894,
+      "density_kg_m3_assumed": 2700.0,
+      "com_m": [
+        0.04000000104115015,
+        -0.10074999928474455,
+        0.09958847669616039
+      ]
+    }
+  ],
+  "joint_order": [
+    "fr_hip_joint",
+    "fr_thigh_joint",
+    "fr_calf_joint",
+    "fl_hip_joint",
+    "fl_thigh_joint",
+    "fl_calf_joint",
+    "rr_hip_joint",
+    "rr_thigh_joint",
+    "rr_calf_joint",
+    "rl_hip_joint",
+    "rl_thigh_joint",
+    "rl_calf_joint"
+  ],
+  "standing_joint_angles_rad": {
+    "fr_hip_joint": 0.0,
+    "fr_thigh_joint": -0.6715534335840251,
+    "fr_calf_joint": 1.1,
+    "fl_hip_joint": 0.0,
+    "fl_thigh_joint": 0.6715534335840251,
+    "fl_calf_joint": -1.1,
+    "rr_hip_joint": 0.0,
+    "rr_thigh_joint": -0.6715534335840251,
+    "rr_calf_joint": 1.1,
+    "rl_hip_joint": 0.0,
+    "rl_thigh_joint": 0.6715534335840251,
+    "rl_calf_joint": -1.1
+  },
+  "joint_position_limits_rad": {
+    "fr_hip_joint": [
+      -1.05,
+      1.05
+    ],
+    "fr_thigh_joint": [
+      -3.1416,
+      1.5708
+    ],
+    "fr_calf_joint": [
+      0.4,
+      2.1
+    ],
+    "fl_hip_joint": [
+      -1.05,
+      1.05
+    ],
+    "fl_thigh_joint": [
+      -1.5708,
+      3.1416
+    ],
+    "fl_calf_joint": [
+      -2.1,
+      -0.4
+    ],
+    "rr_hip_joint": [
+      -1.05,
+      1.05
+    ],
+    "rr_thigh_joint": [
+      -1.5708,
+      3.1416
+    ],
+    "rr_calf_joint": [
+      0.4,
+      2.1
+    ],
+    "rl_hip_joint": [
+      -1.05,
+      1.05
+    ],
+    "rl_thigh_joint": [
+      -3.1416,
+      1.5708
+    ],
+    "rl_calf_joint": [
+      -2.1,
+      -0.4
+    ]
+  },
+  "initial_root_height_m": 0.2674918208774965,
+  "base_height_target_m": 0.2561583499877814,
+  "soft_joint_pos_limit_factor": 0.9,
+  "action_scale_rad": {
+    "hip": 0.15,
+    "thigh": 0.2,
+    "calf": 0.2
+  },
+  "angle_window_source": "User supplied URDF on2026-11-15; explicit per-joint thigh limits; axes and zero unchanged; not measured hardware stops",
+  "calf_total_ratio": 2.0,
+  "ratio_source": "User confirmed 2:1 on 2026-10-12",
+  "motor_internal_ratio_applied_again": false,
+  "joint_effort_cap_nm": {
+    "hip": 17,
+    "thigh": 17,
+    "calf": 17
+  },
+  "joint_speed_cap_rad_s": {
+    "hip": 42.9350995991,
+    "thigh": 42.9350995991,
+    "calf": 21.4675497995
+  },
+  "estimated_payloads_kg": {
+    "battery": 1.6,
+    "head_electronics": 0.0,
+    "compute_board": 0.15
+  },
+  "board_center_z_m": 0.11,
+  "board_relocation_note": "Simulation packaging proposal: 16 mm lower; mechanical mounting not designed",
+  "limitations": [
+    "User-configured simulation joint window; native mechanism and continuous sweep validation remain bounded",
+    "Material densities and payloads are estimates",
+    "Ideal constant 2:1 calf transmission; no loss, backlash or thermal model",
+    "Head, ears, mounting bridge, fasteners and estimated head electronics removed",
+    "Primitive and convex collision proxies, not full CAD contacts",
+    "PD gains are simulation tuning values; no hardware validation"
+  ],
+  "head_removed": true,
+  "head_removal_scope": "Head shells, visor, ears, head bridge, head fasteners, optical/ear decorations, and 0.2 kg electronics allowance removed; body shells, battery and compute board retained.",
+  "thigh_limit_coordinate_policy": "Use the four supplied per-joint URDF intervals; do not infer a new common thigh reference interval",
+  "source_urdf_sha256": "e6794c3e78e7e9f419d3ff8f3ed866f27bf2afbcea8159c8f99180f86c14ff1c",
+  "asset_revision": "20261115_user_thigh_limits"
+}

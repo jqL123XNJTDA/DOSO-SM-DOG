@@ -1,0 +1,7 @@
+{
+  "operator_confirmed_four_legs_finished": true,
+  "explicit_full_mechanical_travel_verified": false,
+  "stop_reason": "operator_stop",
+  "confirmed_request": "四条腿都摆完了，停止记录",
+  "saved_utc": "2026-12-08T22:51:59.581597+00:00"
+}
